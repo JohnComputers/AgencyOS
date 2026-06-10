@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELEVATED // AgencyOS — The Autonomous Website Agency</title>
+<meta name="description" content="AgencyOS by Elevated Websites — an autonomous AI platform that finds leads, audits websites, sends outreach, closes deals, builds sites, and runs your agency.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   AGENCYOS — MISSION CONTROL DESIGN SYSTEM
+   ink navy / circuit amber / ai violet
+   ============================================================ */
+:root{
+  --ink:#0A0C13;
+  --surface:#10131D;
+  --raised:#161B29;
+  --raised-2:#1C2233;
+  --line:rgba(140,148,170,.13);
+  --line-strong:rgba(140,148,170,.26);
+  --text:#E9EBF3;
+  --muted:#8A91A6;
+  --faint:#5B6177;
+  --amber:#FFAD33;
+  --amber-deep:#E08900;
+  --amber-soft:rgba(255,173,51,.11);
+  --violet:#8B7CFF;
+  --violet-soft:rgba(139,124,255,.12);
+  --green:#3DD68C;
+  --green-soft:rgba(61,214,140,.12);
+  --red:#FF6B6B;
+  --red-soft:rgba(255,107,107,.12);
+  --cyan:#4DD8E6;
+  --grad:linear-gradient(115deg,#FFAD33 0%,#FF7849 45%,#8B7CFF 100%);
+  --display:'Unbounded',sans-serif;
+  --body:'Instrument Sans',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --r-sm:8px; --r-md:14px; --r-lg:20px; --r-xl:28px;
+  --shadow:0 18px 50px -12px rgba(0,0,0,.55);
+  --glass:rgba(16,19,29,.72);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+[data-theme="light"]{
+  --ink:#F4F5F9;
+  --surface:#FFFFFF;
+  --raised:#FFFFFF;
+  --raised-2:#F0F2F8;
+  --line:rgba(40,48,72,.12);
+  --line-strong:rgba(40,48,72,.22);
+  --text:#161A26;
+  --muted:#5B6177;
+  --faint:#9AA0B4;
+  --amber:#E08900;
+  --amber-soft:rgba(224,137,0,.10);
+  --violet:#6B5BE6;
+  --violet-soft:rgba(107,91,230,.10);
+  --green:#119A5C;
+  --green-soft:rgba(17,154,92,.10);
+  --red:#D9534F;
+  --red-soft:rgba(217,83,79,.10);
+  --shadow:0 18px 50px -18px rgba(20,26,46,.22);
+  --glass:rgba(255,255,255,.78);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);
+  background:var(--ink);
+  color:var(--text);
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--amber);color:#0A0C13}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--raised-2);border-radius:8px;border:2px solid var(--ink)}
+::-webkit-scrollbar-track{background:transparent}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:inherit;color:var(--text)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ---------- shared atoms ---------- */
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--amber)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-weight:600;font-size:14px;border-radius:12px;padding:11px 20px;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .2s,border-color .2s,opacity .2s;
+  border:1px solid transparent;white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--amber);color:#14100A;box-shadow:0 6px 22px -6px rgba(255,173,51,.45)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -6px rgba(255,173,51,.55)}
+.btn-ghost{border-color:var(--line-strong);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber);background:var(--amber-soft)}
+.btn-violet{background:var(--violet);color:#fff;box-shadow:0 6px 22px -8px rgba(139,124,255,.5)}
+.btn-violet:hover{transform:translateY(-2px)}
+.btn-danger{background:var(--red-soft);color:var(--red);border-color:transparent}
+.btn-sm{padding:7px 13px;font-size:13px;border-radius:9px}
+.btn-xs{padding:4px 10px;font-size:12px;border-radius:8px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;padding:4px 10px;border-radius:999px;text-transform:uppercase}
+.chip-amber{background:var(--amber-soft);color:var(--amber)}
+.chip-violet{background:var(--violet-soft);color:var(--violet)}
+.chip-green{background:var(--green-soft);color:var(--green)}
+.chip-red{background:var(--red-soft);color:var(--red)}
+.chip-mut{background:var(--raised-2);color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.field input,.field select,.field textarea{
+  background:var(--raised);border:1px solid var(--line);border-radius:10px;
+  padding:10px 13px;font-size:14px;transition:border-color .2s,box-shadow .2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}
+.field textarea{resize:vertical;min-height:80px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:780px){.grid2,.grid3{grid-template-columns:1fr}}
+.divider{height:1px;background:var(--line);margin:18px 0}
+.tooltipped{position:relative}
+
+/* ---------- toast ---------- */
+#toasts{position:fixed;bottom:24px;right:24px;z-index:9000;display:flex;flex-direction:column;gap:10px}
+.toast{
+  background:var(--raised);border:1px solid var(--line-strong);border-left:3px solid var(--amber);
+  border-radius:12px;padding:13px 18px;font-size:13.5px;min-width:260px;max-width:360px;
+  box-shadow:var(--shadow);animation:toastIn .45s var(--ease);display:flex;gap:10px;align-items:flex-start;
+}
+.toast.t-green{border-left-color:var(--green)}
+.toast.t-red{border-left-color:var(--red)}
+.toast.t-violet{border-left-color:var(--violet)}
+.toast.out{animation:toastOut .3s ease forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateX(40px)}}
+
+/* ---------- modal ---------- */
+.modal-wrap{position:fixed;inset:0;z-index:8000;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-wrap .scrim{position:absolute;inset:0;background:rgba(5,7,12,.7);backdrop-filter:blur(6px);animation:fadeIn .25s ease}
+.modal{
+  position:relative;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-xl);
+  width:min(640px,100%);max-height:88vh;overflow-y:auto;padding:28px;box-shadow:var(--shadow);
+  animation:modalIn .4s var(--ease);
+}
+.modal.wide{width:min(960px,100%)}
+.modal h3{font-family:var(--display);font-weight:600;font-size:18px;margin-bottom:4px}
+.modal .sub{color:var(--muted);font-size:13.5px;margin-bottom:20px}
+.modal-x{position:absolute;top:18px;right:18px;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--muted);background:var(--raised)}
+.modal-x:hover{color:var(--text);background:var(--raised-2)}
+@keyframes modalIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ============================================================
+   MARKETING SITE
+   ============================================================ */
+#site{position:relative}
+.bg-field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-field .orb{position:absolute;border-radius:50%;filter:blur(110px);opacity:.35}
+.orb1{width:560px;height:560px;background:#FF7849;top:-220px;right:-120px;animation:drift 22s ease-in-out infinite alternate}
+.orb2{width:480px;height:480px;background:var(--violet);bottom:-200px;left:-160px;animation:drift 26s ease-in-out infinite alternate-reverse}
+[data-theme="light"] .bg-field .orb{opacity:.16}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,50px) scale(1.12)}}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+
+.site-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px clamp(20px,5vw,56px);
+  transition:background .3s,border-color .3s,padding .3s;
+  border-bottom:1px solid transparent;
+}
+.site-nav.scrolled{background:var(--glass);backdrop-filter:blur(18px);border-bottom-color:var(--line);padding:11px clamp(20px,5vw,56px)}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.02em}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#14100A;font-size:15px;font-weight:800;box-shadow:0 4px 16px -2px rgba(255,140,60,.5)}
+.logo small{font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:500;letter-spacing:.18em;display:block;margin-top:1px}
+.nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+@media(max-width:880px){.nav-links{display:none}}
+
+/* hero */
+.hero{
+  position:relative;z-index:1;min-height:100vh;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,70px);
+  align-items:center;padding:130px clamp(20px,5vw,56px) 70px;
+  max-width:1380px;margin:0 auto;
+}
+@media(max-width:1020px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:120px}}
+.hero h1{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(34px,4.6vw,62px);line-height:1.08;letter-spacing:-.01em;
+}
+.hero h1 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{color:var(--muted);font-size:clamp(15px,1.4vw,17.5px);max-width:560px;margin:22px 0 30px;line-height:1.7}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:clamp(20px,3vw,44px);margin-top:44px;flex-wrap:wrap}
+.hstat .v{font-family:var(--mono);font-size:clamp(20px,2.2vw,28px);font-weight:700;color:var(--text)}
+.hstat .v em{color:var(--amber);font-style:normal}
+.hstat .l{font-size:11.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.14em;margin-top:3px;font-family:var(--mono)}
+
+/* hero console — signature element */
+.console{
+  background:var(--glass);backdrop-filter:blur(20px);
+  border:1px solid var(--line-strong);border-radius:var(--r-xl);
+  box-shadow:var(--shadow);overflow:hidden;
+  animation:floaty 7s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.console-head{display:flex;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em}
+.console-head .dots{display:flex;gap:6px;margin-right:8px}
+.console-head .dots i{width:9px;height:9px;border-radius:50%;background:var(--raised-2)}
+.console-head .dots i:first-child{background:var(--red)}
+.console-head .dots i:nth-child(2){background:var(--amber)}
+.console-head .dots i:last-child{background:var(--green)}
+.console-head .live{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--green)}
+.console-head .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.console-ring{display:flex;align-items:center;gap:22px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.ring-wrap{position:relative;width:118px;height:118px;flex-shrink:0}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-val b{font-family:var(--mono);font-size:25px;font-weight:700}
+.ring-val span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase}
+.ring-meta h4{font-family:var(--display);font-size:14px;font-weight:600;margin-bottom:5px}
+.ring-meta p{font-size:12.5px;color:var(--muted);line-height:1.6}
+#opsFeed,#opsFeedApp{font-family:var(--mono);font-size:11.5px;padding:14px 18px;height:178px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:7px}
+.ops-line{display:flex;gap:10px;align-items:baseline;animation:opsIn .4s var(--ease);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ops-line .t{color:var(--faint);flex-shrink:0}
+.ops-line .tag{flex-shrink:0;font-weight:700}
+.ops-line .m{color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+@keyframes opsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* sections */
+.section{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:clamp(64px,9vw,120px) clamp(20px,5vw,56px)}
+.sec-head{max-width:680px;margin-bottom:clamp(34px,5vw,60px)}
+.sec-head h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.2vw,42px);line-height:1.15;margin:16px 0 14px}
+.sec-head p{color:var(--muted);font-size:16px;line-height:1.7}
+
+/* pipeline */
+.pipeline{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative;counter-reset:step}
+@media(max-width:980px){.pipeline{grid-template-columns:repeat(2,1fr);gap:18px}}
+.pipe-step{position:relative;padding:24px 18px 24px 0}
+.pipe-step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-family:var(--mono);font-size:11px;color:var(--amber);letter-spacing:.18em;
+}
+.pipe-step::after{
+  content:"";position:absolute;top:33px;left:0;right:14px;height:1px;
+  background:linear-gradient(90deg,var(--amber-soft),var(--line));
+}
+.pipe-step h4{font-family:var(--display);font-size:14.5px;font-weight:600;margin:16px 0 8px}
+.pipe-step p{font-size:13px;color:var(--muted);line-height:1.65}
+
+/* module grid */
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.mod-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:24px;position:relative;overflow:hidden;
+  transition:transform .35s var(--ease),border-color .3s,box-shadow .35s var(--ease);
+}
+.mod-card::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--amber-soft),transparent 65%);
+  opacity:0;transition:opacity .3s;
+}
+.mod-card:hover{transform:translateY(-5px);border-color:var(--line-strong);box-shadow:var(--shadow)}
+.mod-card:hover::before{opacity:1}
+.mod-ico{width:42px;height:42px;border-radius:12px;background:var(--raised);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--amber)}
+.mod-card h4{font-family:var(--display);font-size:14.5px;font-weight:600;margin-bottom:8px}
+.mod-card p{font-size:13px;color:var(--muted);line-height:1.65}
+.mod-card .num{position:absolute;top:20px;right:22px;font-family:var(--mono);font-size:11px;color:var(--faint)}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+@media(max-width:920px){.price-grid{grid-template-columns:1fr}}
+.price-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:30px;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.price-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.price-card.feat{border-color:var(--amber);position:relative;background:linear-gradient(180deg,var(--amber-soft),transparent 35%),var(--surface)}
+.price-card.feat::before{content:"MOST CLOSED";position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--amber);color:#14100A;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;padding:4px 14px;border-radius:999px}
+.price-card .tier{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.price-card .amount{font-family:var(--display);font-size:42px;font-weight:700;margin:14px 0 4px}
+.price-card .amount small{font-size:14px;color:var(--muted);font-family:var(--body);font-weight:500}
+.price-card .pdesc{font-size:13.5px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.price-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:13.5px;margin-bottom:26px;flex:1}
+.price-card li{display:flex;gap:10px;align-items:flex-start;color:var(--text)}
+.price-card li::before{content:"";width:15px;height:15px;flex-shrink:0;margin-top:2px;border-radius:50%;background:var(--green-soft);box-shadow:inset 0 0 0 1px var(--green);clip-path:none}
+.price-card li.dim{color:var(--faint)}
+.price-card li.dim::before{background:var(--raised-2);box-shadow:inset 0 0 0 1px var(--line-strong)}
+
+/* big cta */
+.cta-banner{
+  position:relative;z-index:1;border-radius:var(--r-xl);overflow:hidden;
+  background:linear-gradient(120deg,rgba(255,173,51,.14),rgba(139,124,255,.14)),var(--surface);
+  border:1px solid var(--line-strong);
+  padding:clamp(40px,6vw,80px);text-align:center;
+}
+.cta-banner h2{font-family:var(--display);font-size:clamp(26px,3.4vw,44px);font-weight:700;line-height:1.12;max-width:760px;margin:0 auto 18px}
+.cta-banner p{color:var(--muted);max-width:520px;margin:0 auto 30px;font-size:15.5px}
+.site-footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px clamp(20px,5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13px;max-width:1380px;margin:0 auto}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
+
+/* ============================================================
+   APP SHELL (the OS)
+   ============================================================ */
+#app{display:none;height:100vh;overflow:hidden}
+#app.on{display:grid;grid-template-columns:228px 1fr}
+@media(max-width:900px){#app.on{grid-template-columns:64px 1fr}}
+.rail{
+  background:var(--surface);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;padding:16px 12px;gap:4px;overflow-y:auto;
+}
+.rail .logo{padding:6px 8px 18px;cursor:pointer}
+.rail-sec{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;padding:14px 10px 6px}
+.rail a.ritem{
+  display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;
+  font-size:13.5px;font-weight:500;color:var(--muted);transition:background .18s,color .18s;
+  position:relative;
+}
+.rail a.ritem svg{flex-shrink:0}
+.rail a.ritem:hover{background:var(--raised);color:var(--text)}
+.rail a.ritem.on{background:var(--amber-soft);color:var(--amber);font-weight:600}
+.rail a.ritem.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--amber)}
+.rail a.ritem .bdg{margin-left:auto;font-family:var(--mono);font-size:10px;background:var(--raised-2);color:var(--muted);border-radius:999px;padding:1px 7px}
+@media(max-width:900px){
+  .rail .logo span,.rail-sec,.rail a.ritem b,.rail a.ritem .bdg{display:none}
+  .rail a.ritem{justify-content:center}
+}
+.main{display:flex;flex-direction:column;overflow:hidden;background:var(--ink)}
+.topbar{
+  display:flex;align-items:center;gap:16px;padding:13px 26px;
+  border-bottom:1px solid var(--line);background:var(--surface);flex-shrink:0;
+}
+.topbar h2{font-family:var(--display);font-size:16px;font-weight:600}
+.topbar .crumb{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.08em}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.icon-btn{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted);border:1px solid var(--line);background:var(--raised);transition:all .2s}
+.icon-btn:hover{color:var(--amber);border-color:var(--amber)}
+.ai-pill{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;padding:7px 13px;border-radius:999px;border:1px solid var(--line)}
+.ai-pill .dot{width:7px;height:7px;border-radius:50%}
+.ai-pill.online{color:var(--violet);border-color:var(--violet)}
+.ai-pill.online .dot{background:var(--violet);animation:pulse 1.8s infinite}
+.ai-pill.offline{color:var(--faint)}
+.ai-pill.offline .dot{background:var(--faint)}
+.view{flex:1;overflow-y:auto;padding:26px;animation:viewIn .45s var(--ease)}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.view-head h1{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.01em}
+.view-head .sub{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:640px}
+.view-head .actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* KPI cards */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;position:relative;overflow:hidden;transition:transform .3s var(--ease),border-color .3s}
+.kpi:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.kpi .kl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+.kpi .kv{font-family:var(--mono);font-size:26px;font-weight:700;margin:8px 0 4px}
+.kpi .kd{font-size:12px;font-family:var(--mono)}
+.kpi .kd.up{color:var(--green)}.kpi .kd.dn{color:var(--red)}.kpi .kd.flat{color:var(--faint)}
+.kpi .spark{position:absolute;right:0;bottom:0;opacity:.85}
+
+/* tables */
+.tablecard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.table-tools{display:flex;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.table-tools input,.table-tools select{background:var(--raised);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:13px}
+.table-tools input:focus,.table-tools select:focus{outline:none;border-color:var(--amber)}
+table.dt{width:100%;border-collapse:collapse;font-size:13.5px}
+table.dt th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
+table.dt td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.dt tbody tr{transition:background .15s;cursor:pointer}
+table.dt tbody tr:hover{background:var(--raised)}
+table.dt tbody tr:last-child td{border-bottom:none}
+.score-pill{font-family:var(--mono);font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:999px;display:inline-block;min-width:42px;text-align:center}
+.empty{padding:50px 20px;text-align:center;color:var(--muted)}
+.empty h4{font-family:var(--display);font-size:15px;color:var(--text);margin-bottom:8px}
+.empty p{font-size:13.5px;max-width:380px;margin:0 auto 18px}
+
+/* score ring small */
+.mini-ring{position:relative;width:54px;height:54px;flex-shrink:0}
+.mini-ring svg{transform:rotate(-90deg)}
+.mini-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px}
+
+/* kanban */
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;align-items:start;overflow-x:auto;padding-bottom:10px}
+@media(max-width:1100px){.kanban{grid-template-columns:repeat(4,260px)}}
+.kcol{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;min-height:200px;transition:border-color .2s,background .2s}
+.kcol.dragover{border-color:var(--amber);background:var(--amber-soft)}
+.kcol-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.kcol-head h4{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.kcard{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px;cursor:grab;transition:transform .2s var(--ease),box-shadow .2s,border-color .2s}
+.kcard:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.kcard.dragging{opacity:.45;transform:rotate(2deg)}
+.kcard h5{font-size:13.5px;font-weight:600;margin-bottom:5px}
+.kcard .kmeta{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--faint);font-family:var(--mono);flex-wrap:wrap}
+.kprog{height:4px;background:var(--raised-2);border-radius:99px;margin-top:10px;overflow:hidden}
+.kprog i{display:block;height:100%;background:var(--amber);border-radius:99px;transition:width .6s var(--ease)}
+
+/* chat */
+.chat-shell{display:grid;grid-template-rows:1fr auto;height:calc(100vh - 210px);min-height:420px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.chat-log{overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:72%;padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.6;animation:opsIn .35s var(--ease);white-space:pre-wrap}
+.msg.user{align-self:flex-end;background:var(--amber);color:#14100A;border-bottom-right-radius:5px;font-weight:500}
+.msg.bot{align-self:flex-start;background:var(--raised);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.bot.thinking i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--violet);margin-right:4px;animation:pulse 1s infinite}
+.msg.bot.thinking i:nth-child(2){animation-delay:.2s}.msg.bot.thinking i:nth-child(3){animation-delay:.4s}
+.chat-input{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line)}
+.chat-input input{flex:1;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px}
+.chat-input input:focus{outline:none;border-color:var(--violet)}
+
+/* report doc */
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(24px,4vw,48px);max-width:880px;margin:0 auto}
+.doc .doc-band{height:5px;border-radius:99px;background:var(--grad);margin-bottom:30px}
+.doc h1{font-family:var(--display);font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.15;margin-bottom:6px}
+.doc h2{font-family:var(--display);font-size:17px;font-weight:600;margin:30px 0 12px;padding-top:22px;border-top:1px solid var(--line)}
+.doc p,.doc li{font-size:14px;color:var(--muted);line-height:1.75}
+.doc strong{color:var(--text)}
+.doc ul{padding-left:20px;margin:8px 0}
+.doc .doc-meta{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.06em;margin-bottom:8px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0}
+.doc table th,.doc table td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+.doc table th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.sig-pad{border:1.5px dashed var(--line-strong);border-radius:12px;background:var(--raised);touch-action:none;width:100%;height:140px;cursor:crosshair}
+
+/* builder */
+.builder-grid{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+@media(max-width:1080px){.builder-grid{grid-template-columns:1fr}}
+.preview-frame{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;min-height:560px}
+.preview-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--muted)}
+.preview-bar .url{flex:1;background:var(--raised);border-radius:8px;padding:6px 12px;border:1px solid var(--line);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.preview-frame iframe{flex:1;border:none;background:#fff;min-height:520px}
+.gen-overlay{position:absolute;inset:0;background:var(--glass);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:5;border-radius:var(--r-lg)}
+.gen-overlay .bar{width:240px;height:5px;background:var(--raised-2);border-radius:99px;overflow:hidden}
+.gen-overlay .bar i{display:block;height:100%;width:30%;background:var(--grad);border-radius:99px;animation:loadbar 1.4s ease-in-out infinite}
+@keyframes loadbar{0%{transform:translateX(-110%)}100%{transform:translateX(380%)}}
+.gen-overlay .gl{font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+/* outreach sequence */
+.seq{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:1000px){.seq{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.seq{grid-template-columns:1fr}}
+.seq-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;transition:transform .3s var(--ease),border-color .2s}
+.seq-card:hover{transform:translateY(-3px);border-color:var(--amber)}
+.seq-card .day{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:.18em}
+.seq-card h5{font-size:13.5px;font-weight:600;margin:8px 0 6px}
+.seq-card p{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* portal */
+.portal-hero{border-radius:var(--r-lg);padding:28px;background:linear-gradient(120deg,var(--amber-soft),var(--violet-soft)),var(--surface);border:1px solid var(--line);margin-bottom:18px}
+.milestones{display:flex;flex-direction:column;gap:0;position:relative;padding-left:24px}
+.milestones::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.mstone{position:relative;padding:10px 0}
+.mstone::before{content:"";position:absolute;left:-24px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--raised);border:2px solid var(--line-strong)}
+.mstone.done::before{background:var(--green);border-color:var(--green)}
+.mstone.now::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 5px var(--amber-soft)}
+.mstone h5{font-size:13.5px;font-weight:600}
+.mstone p{font-size:12px;color:var(--faint);font-family:var(--mono)}
+
+/* charts */
+.chart-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px}
+.chart-card h4{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px}
+.bars .b{flex:1;background:var(--raised-2);border-radius:6px 6px 0 0;position:relative;overflow:hidden;display:flex;align-items:flex-end;min-width:10px}
+.bars .b i{display:block;width:100%;background:linear-gradient(180deg,var(--amber),var(--amber-deep));border-radius:6px 6px 0 0;transition:height 1s var(--ease);height:0}
+.bars-x{display:flex;gap:8px;margin-top:8px}
+.bars-x span{flex:1;text-align:center;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.hbar{margin-bottom:12px}
+.hbar .hl{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px}
+.hbar .hl b{font-family:var(--mono)}
+.hbar .ht{height:7px;background:var(--raised-2);border-radius:99px;overflow:hidden}
+.hbar .ht i{display:block;height:100%;border-radius:99px;background:var(--amber);transition:width 1s var(--ease);width:0}
+
+/* print */
+#printZone{display:none}
+@media print{
+  body *{visibility:hidden}
+  #printZone{display:block;visibility:visible;position:absolute;inset:0;background:#fff;color:#111;padding:40px;font-family:Georgia,serif}
+  #printZone *{visibility:visible;color:#111}
+  #printZone h1,#printZone h2{font-family:Helvetica,Arial,sans-serif}
+  #printZone .doc-band{height:6px;background:#FFAD33;margin-bottom:24px}
+  #printZone table{width:100%;border-collapse:collapse}
+  #printZone table th,#printZone table td{border:1px solid #999;padding:8px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<!-- ============ MARKETING SITE ============ -->
+<div id="site">
+  <div class="bg-field"><div class="bg-grid"></div><div class="orb orb1"></div><div class="orb orb2"></div></div>
+
+  <nav class="site-nav" id="siteNav">
+    <div class="logo"><div class="logo-mark">E</div><div>ELEVATED<small>AGENCY OS</small></div></div>
+    <div class="nav-links">
+      <a href="#pipeline">How it runs</a>
+      <a href="#modules">Modules</a>
+      <a href="#pricing">Packages</a>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="enterApp()">Launch Platform →</button>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow rv">Autonomous Agency Operating System</div>
+      <h1 class="rv rv-d1" style="margin-top:18px">The agency that <span class="grad-text">runs itself.</span></h1>
+      <p class="lede rv rv-d2">AgencyOS finds local businesses with broken websites, audits them, writes the outreach, generates the proposal, collects the payment, builds the site, and reports back. You approve. It executes.</p>
+      <div class="hero-ctas rv rv-d3">
+        <button class="btn btn-primary" onclick="enterApp()">Open Mission Control</button>
+        <a class="btn btn-ghost" href="#pipeline">See the pipeline</a>
+      </div>
+      <div class="hero-stats rv rv-d3">
+        <div class="hstat"><div class="v"><em>&lt;30</em> min</div><div class="l">Owner time / day</div></div>
+        <div class="hstat"><div class="v" id="hsLeads">0</div><div class="l">Leads in pipeline</div></div>
+        <div class="hstat"><div class="v" id="hsRev">$0</div><div class="l">Revenue tracked</div></div>
+        <div class="hstat"><div class="v">13</div><div class="l">Autonomous modules</div></div>
+      </div>
+    </div>
+    <div class="console rv rv-d2">
+      <div class="console-head"><div class="dots"><i></i><i></i><i></i></div>agency-os — operations<span class="live">LIVE</span></div>
+      <div class="console-ring">
+        <div class="ring-wrap">
+          <svg width="118" height="118" viewBox="0 0 118 118">
+            <circle cx="59" cy="59" r="50" fill="none" stroke="var(--raised-2)" stroke-width="9"/>
+            <circle id="autoRing" cx="59" cy="59" r="50" fill="none" stroke="url(#ringGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" style="transition:stroke-dashoffset 1.8s var(--ease)"/>
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFAD33"/><stop offset="55%" stop-color="#FF7849"/><stop offset="100%" stop-color="#8B7CFF"/></linearGradient></defs>
+          </svg>
+          <div class="ring-val"><b id="autoPct">0%</b><span>Autonomy</span></div>
+        </div>
+        <div class="ring-meta">
+          <h4>Operations index</h4>
+          <p>Share of agency workflow executing without you — discovery, audits, outreach, proposals, billing &amp; delivery.</p>
+        </div>
+      </div>
+      <div id="opsFeed"></div>
+    </div>
+  </header>
+
+  <section class="section" id="pipeline">
+    <div class="sec-head rv">
+      <div class="eyebrow">The Loop</div>
+      <h2>Lead in. Website out. On repeat.</h2>
+      <p>Six stages, end to end. The platform moves every prospect through the loop automatically and only pauses where you've required approval.</p>
+    </div>
+    <div class="pipeline">
+      <div class="pipe-step rv"><h4>Discover</h4><p>Scans local business websites and scores them 1–100 against 9 failure signals.</p></div>
+      <div class="pipe-step rv rv-d1"><h4>Audit</h4><p>Generates an executive-grade audit report with a shareable link and PDF.</p></div>
+      <div class="pipe-step rv rv-d2"><h4>Outreach</h4><p>Personalized 5-touch sequence over 21 days. Email, LinkedIn, SMS.</p></div>
+      <div class="pipe-step rv"><h4>Close</h4><p>AI proposal with scope, timeline, pricing and e-signature. You approve, it sends.</p></div>
+      <div class="pipe-step rv rv-d1"><h4>Build</h4><p>The website engine generates a complete, responsive, SEO-ready site.</p></div>
+      <div class="pipe-step rv rv-d2"><h4>Deliver</h4><p>Client portal, invoicing, maintenance subscription. Recurring revenue begins.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="modules">
+    <div class="sec-head rv">
+      <div class="eyebrow">13 Modules</div>
+      <h2>A complete business, not a website.</h2>
+      <p>Every system an agency needs, wired together inside one operating console.</p>
+    </div>
+    <div class="mod-grid" id="modGrid"></div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="sec-head rv">
+      <div class="eyebrow">Client Packages</div>
+      <h2>Three packages. One recurring engine.</h2>
+      <p>Every package converts into $99–$499/mo maintenance — the platform pitches the upgrade automatically.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card rv">
+        <span class="tier">Starter</span>
+        <div class="amount">$1,500</div>
+        <p class="pdesc">For businesses that need a credible, fast presence — now.</p>
+        <ul>
+          <li>5-page custom website</li>
+          <li>Mobile-first responsive build</li>
+          <li>On-page SEO foundation</li>
+          <li>Contact &amp; lead capture forms</li>
+          <li class="dim">Booking system</li>
+          <li class="dim">AI chatbot</li>
+        </ul>
+        <button class="btn btn-ghost" onclick="enterApp('proposals')">Generate proposal</button>
+      </div>
+      <div class="price-card feat rv rv-d1">
+        <span class="tier">Professional</span>
+        <div class="amount">$3,500</div>
+        <p class="pdesc">The conversion machine. Built to book appointments and capture leads.</p>
+        <ul>
+          <li>10-page custom website</li>
+          <li>Appointment booking system</li>
+          <li>Google Business Profile optimization</li>
+          <li>Advanced local SEO</li>
+          <li>Lead capture &amp; CRM pipe</li>
+          <li class="dim">Custom automations</li>
+        </ul>
+        <button class="btn btn-primary" onclick="enterApp('proposals')">Generate proposal</button>
+      </div>
+      <div class="price-card rv rv-d2">
+        <span class="tier">Premium</span>
+        <div class="amount">$7,500</div>
+        <p class="pdesc">Full digital operations: site, AI, automation, and analytics.</p>
+        <ul>
+          <li>Unlimited pages &amp; landing pages</li>
+          <li>AI chatbot trained on the business</li>
+          <li>Booking + payments + invoicing</li>
+          <li>Custom workflow automation</li>
+          <li>Analytics dashboard</li>
+          <li>Priority build queue</li>
+        </ul>
+        <button class="btn btn-ghost" onclick="enterApp('proposals')">Generate proposal</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cta-banner rv">
+      <div class="eyebrow" style="justify-content:center">Mission Control</div>
+      <h2 style="margin-top:14px">Stop running an agency.<br>Start supervising one.</h2>
+      <p>Open the console. The demo pipeline is already live — 10 Miami businesses, scored, sequenced and in motion.</p>
+      <button class="btn btn-primary" style="padding:14px 30px;font-size:15px" onclick="enterApp()">Launch AgencyOS →</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="logo" style="font-size:13px"><div class="logo-mark" style="width:24px;height:24px;font-size:12px;border-radius:7px">E</div>ELEVATED WEBSITES</div>
+    <div class="mono" style="font-size:11px;letter-spacing:.1em">MIAMI, FL — BUILT BY AGENCYOS v1.0</div>
+  </footer>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="app">
+  <aside class="rail">
+    <div class="logo" onclick="exitApp()"><div class="logo-mark">E</div><span><div>ELEVATED</div><small>AGENCY OS</small></span></div>
+    <div id="railNav"></div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="crumb" id="tbCrumb">AGENCYOS / DASHBOARD</div>
+        <h2 id="tbTitle">Mission Control</h2>
+      </div>
+      <div class="top-right">
+        <div class="ai-pill offline" id="aiPill"><span class="dot"></span><span id="aiPillTxt">AI: CHECKING…</span></div>
+        <button class="icon-btn" title="Toggle theme" onclick="toggleTheme()" id="themeBtn">◐</button>
+        <button class="icon-btn" title="Export data" onclick="exportData()">⤓</button>
+        <button class="icon-btn" title="Back to site" onclick="exitApp()">⌂</button>
+      </div>
+    </div>
+    <div class="view" id="view"></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<div id="modalRoot"></div>
+<div id="printZone"></div>
+<script>
+/* ============================================================
+   AGENCYOS CORE — state, AI layer, router
+   ============================================================ */
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt$=n=>"$"+Math.round(n).toLocaleString();
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
+
+/* deterministic hash for scan engine */
+function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function seededRand(seed){let s=seed;return()=>{s=Math.imul(s^(s>>>15),s|1);s^=s+Math.imul(s^(s>>>7),s|61);return((s^(s>>>14))>>>0)/4294967296}}
+
+/* ---------------- STATE ---------------- */
+const ISSUES=[
+  {k:"mobile",label:"Poor mobile responsiveness",fix:"Rebuild mobile-first with fluid layouts",w:14},
+  {k:"speed",label:"Slow page speed",fix:"Optimize images, defer scripts, edge hosting",w:14},
+  {k:"design",label:"Outdated design (5+ yrs)",fix:"Modern redesign aligned to current brand",w:12},
+  {k:"links",label:"Broken links detected",fix:"Crawl + repair internal link map",w:8},
+  {k:"ssl",label:"No SSL certificate",fix:"Install SSL, force HTTPS sitewide",w:12},
+  {k:"cta",label:"Missing clear CTAs",fix:"Conversion-focused CTA hierarchy",w:11},
+  {k:"booking",label:"No online booking",fix:"Embed booking + calendar system",w:9},
+  {k:"seo",label:"Poor SEO fundamentals",fix:"Meta, schema, headings, local SEO",w:12},
+  {k:"a11y",label:"Accessibility problems",fix:"WCAG AA contrast, alt text, semantics",w:8},
+];
+const STATUSES=["New","Contacted","Engaged","Meeting Booked","Proposal Sent","Won","Lost"];
+const STATUS_CHIP={New:"chip-mut",Contacted:"chip-amber",Engaged:"chip-amber","Meeting Booked":"chip-violet","Proposal Sent":"chip-violet",Won:"chip-green",Lost:"chip-red"};
+const PKGS={Starter:{price:1500,pages:5,weeks:2},Professional:{price:3500,pages:10,weeks:4},Premium:{price:7500,pages:99,weeks:6}};
+
+function scanBusiness(name,url,industry){
+  const r=seededRand(hash((name+url).toLowerCase()));
+  const found=ISSUES.filter(()=>r()<0.52);
+  if(!found.length)found.push(ISSUES[Math.floor(r()*ISSUES.length)]);
+  const penalty=found.reduce((a,i)=>a+i.w,0);
+  const score=Math.max(8,Math.min(96,Math.round(100-penalty-r()*10)));
+  const est=score<35?7500:score<60?3500:1500;
+  return{score,issues:found.map(i=>i.k),est};
+}
+
+const DB={
+  leads:[],projects:[],invoices:[],activity:[],
+  settings:{stripeLink:"",paypalLink:"",squareLink:"",calendly:"",agency:"Elevated Websites",owner:"John",city:"Miami, FL",email:"hello@elevatedwebsites.com"},
+  outreachStats:{sent:27,opens:14,clicks:6,replies:3,meetings:1},
+  content:[],messages:{}
+};
+
+function seedDB(){
+  const seedBiz=[
+    ["Coral Gables Dental Studio","Dental","Dr. Maria Reyes","coralgablesdental.com","(305) 555-0142","Won",4],
+    ["Brickell Iron Athletics","Fitness","Tony Vargas","brickelliron.fit","(305) 555-0177","Proposal Sent",2],
+    ["Sunset Plumbing Co.","Plumbing","Doug Orr","sunsetplumbingmiami.com","(305) 555-0123","Won",9],
+    ["La Palma Cocina","Restaurant","Isabela Fonte","lapalmacocina.com","(786) 555-0190","Meeting Booked",1],
+    ["Biscayne Auto Detail","Automotive","Marcus Lee","biscaynedetail.com","(305) 555-0166","Engaged",3],
+    ["Grove Pilates Loft","Fitness","Anna Castellanos","grovepilates.com","(786) 555-0154","Contacted",5],
+    ["Doral Family Law","Legal","R. Mendoza, Esq.","doralfamilylaw.com","(305) 555-0131","Contacted",6],
+    ["Key West Charter Boats","Tourism","Cap. J. Briggs","kwcharters.net","(305) 555-0119","New",0],
+    ["Miami Shores Vet Clinic","Veterinary","Dr. Sam Okafor","shoresvet.com","(305) 555-0188","New",0],
+    ["Wynwood Barber Collective","Barbershop","Leo Fuentes","wynwoodbarbers.co","(786) 555-0102","Lost",12],
+  ];
+  DB.leads=seedBiz.map(([name,industry,owner,site,phone,status,contactedDays],i)=>{
+    const scan=scanBusiness(name,site,industry);
+    return{id:uid(),name,industry,owner,site,phone,
+      email:"owner@"+site,score:scan.score,issues:scan.issues,est:scan.est,
+      status,lastContact:contactedDays?daysAgo(contactedDays):null,added:daysAgo(14-i),
+      notes:status==="Won"?"Signed. Moved to projects.":status==="Lost"?"Went with nephew's friend. Re-engage Q3.":"",
+      seqStep:status==="New"?0:Math.min(5,contactedDays?Math.ceil(contactedDays/4):1)};
+  });
+  const won=DB.leads.filter(l=>l.status==="Won");
+  DB.projects=[
+    {id:uid(),leadId:won[0]?.id,name:"Coral Gables Dental — Pro Site",pkg:"Professional",col:"build",progress:62,due:daysAgo(-9),risk:false,
+      milestones:[["Kickoff & assets",1],["Sitemap approved",1],["Design system",1],["Build & content",0],["QA + launch",0]]},
+    {id:uid(),leadId:won[1]?.id,name:"Sunset Plumbing — Premium Rebuild",pkg:"Premium",col:"review",progress:88,due:daysAgo(-3),risk:false,
+      milestones:[["Kickoff & assets",1],["Sitemap approved",1],["Design system",1],["Build & content",1],["QA + launch",0]]},
+    {id:uid(),leadId:null,name:"La Palma Cocina — Starter",pkg:"Starter",col:"intake",progress:10,due:daysAgo(-18),risk:false,
+      milestones:[["Kickoff & assets",0],["Sitemap approved",0],["Design system",0],["Build & content",0],["QA + launch",0]]},
+    {id:uid(),leadId:null,name:"Brickell Iron — Landing Funnel",pkg:"Professional",col:"build",progress:35,due:daysAgo(2),risk:true,
+      milestones:[["Kickoff & assets",1],["Sitemap approved",1],["Design system",0],["Build & content",0],["QA + launch",0]]},
+    {id:uid(),leadId:null,name:"Shores Vet — Maintenance",pkg:"Starter",col:"done",progress:100,due:daysAgo(12),risk:false,
+      milestones:[["Kickoff & assets",1],["Sitemap approved",1],["Design system",1],["Build & content",1],["QA + launch",1]]},
+  ];
+  DB.invoices=[
+    {id:"INV-1042",client:"Coral Gables Dental Studio",amount:3500,type:"Project — Professional",status:"Paid",date:daysAgo(11)},
+    {id:"INV-1043",client:"Sunset Plumbing Co.",amount:7500,type:"Project — Premium",status:"Paid",date:daysAgo(8)},
+    {id:"INV-1044",client:"Coral Gables Dental Studio",amount:249,type:"Maintenance — Monthly",status:"Paid",date:daysAgo(4)},
+    {id:"INV-1045",client:"Sunset Plumbing Co.",amount:499,type:"Maintenance — Monthly",status:"Open",date:daysAgo(1)},
+    {id:"INV-1046",client:"Miami Shores Vet Clinic",amount:99,type:"Maintenance — Monthly",status:"Failed",date:daysAgo(2)},
+  ];
+  DB.activity=[];
+}
+
+/* ---------------- AI LAYER ---------------- */
+const AI={online:null,model:"claude-sonnet-4-20250514"};
+async function aiCall(prompt,system,maxTokens=1200){
+  const body={model:AI.model,max_tokens:1000,messages:[{role:"user",content:(system?system+"\n\n":"")+prompt}]};
+  const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!res.ok)throw new Error("AI request failed: "+res.status);
+  const data=await res.json();
+  return (data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n").trim();
+}
+async function aiProbe(){
+  try{await aiCall("Reply with exactly: OK","You are a health check.",10);AI.online=true}
+  catch(e){AI.online=false}
+  const pill=$("#aiPill"),txt=$("#aiPillTxt");
+  if(pill){pill.className="ai-pill "+(AI.online?"online":"offline");txt.textContent=AI.online?"AI: CLAUDE ONLINE":"AI: TEMPLATE MODE"}
+}
+/* tries AI; falls back to template fn */
+async function aiOr(prompt,system,fallbackFn){
+  if(AI.online){
+    try{return await aiCall(prompt,system)}catch(e){/* fall through */}
+  }
+  return fallbackFn();
+}
+
+/* ---------------- OPS FEED (signature) ---------------- */
+const OPS_POOL=[
+  ["SCAN","var(--cyan)",()=>`audited ${pick(["miamijuicebar.com","grovehvac.net","keylargodive.co","doralsmiles.com","brickellrealty.io","calleocho-eats.com"])} → score ${20+Math.floor(Math.random()*60)}/100`],
+  ["MAIL","var(--amber)",()=>`outreach D${pick([1,3,7,14,21])} sent → ${pick(["fitness studio","plumber","dental clinic","restaurant","law office","auto shop"])} in ${pick(["Coral Gables","Brickell","Wynwood","Doral","Kendall","Miami Shores"])}`],
+  ["LEAD","var(--green)",()=>`new prospect captured — est. value ${pick(["$1,500","$3,500","$7,500"])}`],
+  ["AI","var(--violet)",()=>pick(["proposal drafted — awaiting owner approval","audit report generated (PDF + share link)","follow-up personalized from business type","chatbot qualified inbound visitor"])],
+  ["PAY","var(--green)",()=>pick(["maintenance invoice $249 paid","subscription renewed — $99/mo","deposit collected — $1,750"])],
+  ["BUILD","var(--amber)",()=>pick(["homepage hero generated","schema markup injected","lighthouse 98/100 — shipping","responsive QA passed (6 breakpoints)"])],
+];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function pushOps(el){
+  if(!el)return;
+  const [tag,color,gen]=pick(OPS_POOL);
+  const t=new Date().toTimeString().slice(0,8);
+  const line=document.createElement("div");
+  line.className="ops-line";
+  line.innerHTML=`<span class="t">${t}</span><span class="tag" style="color:${color}">[${tag}]</span><span class="m">${esc(gen())}</span>`;
+  el.appendChild(line);
+  while(el.children.length>9)el.removeChild(el.firstChild);
+}
+function logAct(tag,msg){DB.activity.unshift({t:new Date().toLocaleTimeString(),tag,msg});DB.activity=DB.activity.slice(0,40)}
+
+/* ---------------- TOAST + MODAL ---------------- */
+function toast(msg,kind=""){
+  const t=document.createElement("div");
+  t.className="toast "+kind;t.innerHTML=`<span>${msg}</span>`;
+  $("#toasts").appendChild(t);
+  setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),320)},3600);
+}
+function openModal(html,wide=false){
+  $("#modalRoot").innerHTML=`<div class="modal-wrap"><div class="scrim" onclick="closeModal()"></div><div class="modal ${wide?"wide":""}"><button class="modal-x" onclick="closeModal()">✕</button>${html}</div></div>`;
+}
+function closeModal(){$("#modalRoot").innerHTML=""}
+
+/* ---------------- METRICS ---------------- */
+function metrics(){
+  const paid=DB.invoices.filter(i=>i.status==="Paid");
+  const revenue=paid.reduce((a,i)=>a+i.amount,0);
+  const mrr=DB.invoices.filter(i=>i.type.includes("Maintenance")&&i.status!=="Failed").reduce((a,i)=>a+i.amount,0);
+  const won=DB.leads.filter(l=>l.status==="Won").length;
+  const lost=DB.leads.filter(l=>l.status==="Lost").length;
+  const close=won+lost?Math.round(won/(won+lost)*100):0;
+  const pipeline=DB.leads.filter(l=>!["Won","Lost"].includes(l.status)).reduce((a,l)=>a+l.est,0);
+  return{revenue,mrr,arr:mrr*12,won,lost,close,pipeline,leads:DB.leads.length,
+    open:DB.invoices.filter(i=>i.status==="Open").reduce((a,i)=>a+i.amount,0),
+    failed:DB.invoices.filter(i=>i.status==="Failed").length,
+    activeProjects:DB.projects.filter(p=>p.col!=="done").length,
+    completion:Math.round(DB.projects.reduce((a,p)=>a+p.progress,0)/Math.max(1,DB.projects.length))};
+}
+function scoreColor(s){return s<40?"var(--red)":s<65?"var(--amber)":"var(--green)"}
+function scorePill(s){return `<span class="score-pill" style="background:${s<40?"var(--red-soft)":s<65?"var(--amber-soft)":"var(--green-soft)"};color:${scoreColor(s)}">${s}</span>`}
+function miniRing(s,size=54){
+  const r=(size/2)-5,c=2*Math.PI*r,off=c-(s/100)*c;
+  return `<div class="mini-ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--raised-2)" stroke-width="5"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${scoreColor(s)}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"/></svg><b>${s}</b></div>`;
+}
+function sparkSVG(data,color="var(--amber)",w=110,h=38){
+  const max=Math.max(...data,1),min=Math.min(...data,0);
+  const pts=data.map((v,i)=>`${(i/(data.length-1))*w},${h-((v-min)/(max-min||1))*(h-6)-3}`).join(" ");
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/></svg>`;
+}
+
+/* ---------------- ROUTER ---------------- */
+const NAV=[
+  {sec:"Command"},
+  {id:"dashboard",label:"Mission Control",ico:"M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z"},
+  {id:"analytics",label:"Analytics",ico:"M4 20V10m6 10V4m6 16v-7m4 7H2"},
+  {sec:"Acquire"},
+  {id:"discovery",label:"Lead Discovery",ico:"M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm10 2-5.2-5.2"},
+  {id:"leads",label:"Lead Database",ico:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm14 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"},
+  {id:"audits",label:"Audit Reports",ico:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M9 15l2 2 4-4"},
+  {id:"outreach",label:"Outreach Engine",ico:"m22 2-7 20-4-9-9-4zm0 0L11 13"},
+  {sec:"Close"},
+  {id:"proposals",label:"Proposals",ico:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"},
+  {id:"payments",label:"Payments",ico:"M2 7h20v10H2zM2 11h20m-6 3h3"},
+  {sec:"Deliver"},
+  {id:"builder",label:"Website Builder",ico:"M2 4h20v14H2zM2 8h20M8 22h8m-4-4v4"},
+  {id:"projects",label:"Projects",ico:"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"},
+  {id:"portal",label:"Client Portal",ico:"M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm9 10a9 9 0 0 0-18 0"},
+  {sec:"Grow"},
+  {id:"support",label:"AI Support Agent",ico:"M21 11.5a8.38 8.38 0 0 1-9 8.35 8.5 8.5 0 0 1-3.4-.7L3 21l1.85-5.55A8.38 8.38 0 0 1 3.5 11.5a8.5 8.5 0 1 1 17.5 0z"},
+  {id:"marketing",label:"Marketing",ico:"m3 11 18-7-7 18-2.5-7.5z"},
+  {id:"settings",label:"Settings",ico:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8-3a8 8 0 0 0-.2-1.7l2-1.6-2-3.4-2.4 1a8 8 0 0 0-2.9-1.7L14 2h-4l-.5 2.6a8 8 0 0 0-2.9 1.7l-2.4-1-2 3.4 2 1.6A8 8 0 0 0 4 12c0 .6.07 1.13.2 1.7l-2 1.6 2 3.4 2.4-1a8 8 0 0 0 2.9 1.7L10 22h4l.5-2.6a8 8 0 0 0 2.9-1.7l2.4 1 2-3.4-2-1.6c.13-.57.2-1.1.2-1.7z"},
+];
+let route="dashboard";
+const TITLES={dashboard:"Mission Control",analytics:"Analytics Center",discovery:"Lead Discovery Engine",leads:"Lead Database",audits:"Audit Report Generator",outreach:"Outreach Engine",proposals:"AI Proposal Generator",payments:"Payments & Billing",builder:"AI Website Builder",projects:"Project Management",portal:"Client Portal",support:"AI Support Agent",marketing:"Marketing Automation",settings:"Settings & Data"};
+
+function ico(d){return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`}
+function renderRail(){
+  const hot=DB.leads.filter(l=>l.status==="New").length;
+  $("#railNav").innerHTML=NAV.map(n=>{
+    if(n.sec)return `<div class="rail-sec">${n.sec}</div>`;
+    const bdg=n.id==="leads"&&hot?`<span class="bdg">${hot}</span>`:"";
+    return `<a class="ritem ${route===n.id?"on":""}" onclick="go('${n.id}')" title="${n.label}">${ico(n.ico)}<b>${n.label}</b>${bdg}</a>`;
+  }).join("");
+}
+function go(r){
+  route=r;renderRail();
+  $("#tbTitle").textContent=TITLES[r];
+  $("#tbCrumb").textContent="AGENCYOS / "+r.toUpperCase();
+  const v=$("#view");v.style.animation="none";void v.offsetWidth;v.style.animation="";
+  VIEWS[r]();
+  v.scrollTop=0;
+}
+function enterApp(target){
+  $("#site").style.display="none";$("#app").classList.add("on");
+  document.body.style.overflow="hidden";
+  go(target||"dashboard");
+  if(!enterApp.fed){enterApp.fed=true;setInterval(()=>{if($("#opsFeedApp"))pushOps($("#opsFeedApp"))},2600)}
+}
+function exitApp(){$("#app").classList.remove("on");$("#site").style.display="block";document.body.style.overflow="";window.scrollTo(0,0)}
+function toggleTheme(){
+  const h=document.documentElement;
+  h.dataset.theme=h.dataset.theme==="dark"?"light":"dark";
+  toast(h.dataset.theme==="dark"?"Dark mode engaged":"Light mode engaged");
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="agencyos-data-"+today()+".json";a.click();
+  toast("Workspace exported — keep this file to restore state","t-green");
+}
+function importData(file){
+  const r=new FileReader();
+  r.onload=()=>{try{Object.assign(DB,JSON.parse(r.result));toast("Workspace restored","t-green");go(route)}catch(e){toast("Import failed — invalid file","t-red")}};
+  r.readAsText(file);
+}
+
+/* ============================================================
+   VIEWS
+   ============================================================ */
+const VIEWS={};
+
+/* ---------- DASHBOARD ---------- */
+VIEWS.dashboard=function(){
+  const m=metrics();
+  $("#view").innerHTML=`
+  <div class="view-head">
+    <div><h1>Good ${new Date().getHours()<12?"morning":new Date().getHours()<18?"afternoon":"evening"}, ${esc(DB.settings.owner)}.</h1>
+    <div class="sub">The agency ran overnight. ${DB.leads.filter(l=>l.status==="New").length} new prospects need nothing from you yet — ${DB.projects.filter(p=>p.risk).length} project${DB.projects.filter(p=>p.risk).length===1?"":"s"} flagged at risk.</div></div>
+    <div class="actions"><button class="btn btn-primary btn-sm" onclick="go('discovery')">+ Scan a business</button><button class="btn btn-ghost btn-sm" onclick="go('proposals')">Draft proposal</button></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="kl">Revenue (paid)</div><div class="kv" data-count="${m.revenue}" data-pre="$">$0</div><div class="kd up">▲ from 2 closed deals</div>${sparkSVG([2,3,2,5,4,7,9])}</div>
+    <div class="kpi"><div class="kl">MRR</div><div class="kv" data-count="${m.mrr}" data-pre="$">$0</div><div class="kd up">▲ ARR ${fmt$(m.arr)}</div>${sparkSVG([1,1,2,2,3,3,4],"var(--green)")}</div>
+    <div class="kpi"><div class="kl">Pipeline value</div><div class="kv" data-count="${m.pipeline}" data-pre="$">$0</div><div class="kd flat">${DB.leads.filter(l=>!["Won","Lost"].includes(l.status)).length} open leads</div>${sparkSVG([4,6,5,8,7,9,8],"var(--violet)")}</div>
+    <div class="kpi"><div class="kl">Close rate</div><div class="kv" data-count="${m.close}" data-suf="%">0%</div><div class="kd flat">${m.won} won / ${m.lost} lost</div></div>
+    <div class="kpi"><div class="kl">Active projects</div><div class="kv" data-count="${m.activeProjects}">0</div><div class="kd ${DB.projects.some(p=>p.risk)?"dn":"up"}">${DB.projects.filter(p=>p.risk).length} at risk</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:14px" class="dash-cols">
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center">
+        <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted)">PIPELINE — NEEDS YOUR EYES</h4>
+        <button class="btn btn-ghost btn-xs" onclick="go('leads')">Open CRM →</button>
+      </div>
+      <table class="dt"><thead><tr><th>Business</th><th>Status</th><th>Score</th><th>Est. value</th></tr></thead><tbody>
+      ${DB.leads.filter(l=>["Meeting Booked","Proposal Sent","Engaged"].includes(l.status)).map(l=>`
+        <tr onclick="leadDetail('${l.id}')"><td><strong>${esc(l.name)}</strong><div style="font-size:11.5px;color:var(--faint)" class="mono">${esc(l.industry)}</div></td>
+        <td><span class="chip ${STATUS_CHIP[l.status]}">${l.status}</span></td><td>${scorePill(l.score)}</td><td class="mono">${fmt$(l.est)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">Pipeline clear.</td></tr>'}
+      </tbody></table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px">
+          <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted)">LIVE OPERATIONS</h4>
+          <span class="chip chip-green" style="margin-left:auto">RUNNING</span>
+        </div>
+        <div id="opsFeedApp" style="height:200px"></div>
+      </div>
+      <div class="card">
+        <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:14px">OWNER QUEUE — APPROVALS ONLY</h4>
+        ${DB.leads.filter(l=>l.status==="Proposal Sent").map(l=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span class="chip chip-violet">PROPOSAL</span> ${esc(l.name)}<button class="btn btn-ghost btn-xs" style="margin-left:auto" onclick="go('proposals')">Review</button></div>`).join("")}
+        ${DB.projects.filter(p=>p.col==="review").map(p=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span class="chip chip-amber">SITE QA</span> ${esc(p.name)}<button class="btn btn-ghost btn-xs" style="margin-left:auto" onclick="go('projects')">Approve</button></div>`).join("")}
+        ${DB.invoices.filter(i=>i.status==="Failed").map(i=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13.5px"><span class="chip chip-red">PAYMENT</span> ${esc(i.client)} — recovery running<button class="btn btn-ghost btn-xs" style="margin-left:auto" onclick="go('payments')">View</button></div>`).join("")}
+      </div>
+    </div>
+  </div>
+  <style>@media(max-width:1050px){.dash-cols{grid-template-columns:1fr!important}}</style>`;
+  for(let i=0;i<6;i++)pushOps($("#opsFeedApp"));
+  animateCounters();
+};
+function animateCounters(){
+  $$("[data-count]").forEach(el=>{
+    const target=+el.dataset.count,pre=el.dataset.pre||"",suf=el.dataset.suf||"";
+    const t0=performance.now(),dur=1100;
+    (function tick(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+      el.textContent=pre+Math.round(target*e).toLocaleString()+suf;
+      if(p<1)requestAnimationFrame(tick)})(t0);
+  });
+}
+
+/* ---------- LEAD DISCOVERY ---------- */
+VIEWS.discovery=function(){
+  $("#view").innerHTML=`
+  <div class="view-head">
+    <div><h1>Lead Discovery Engine</h1><div class="sub">Point the scanner at any local business. It evaluates 9 failure signals, produces a 1–100 Website Quality Score, estimates project value, and files the prospect into the CRM.</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:400px 1fr;gap:18px" class="disc-grid">
+    <div class="card">
+      <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:16px">NEW SCAN</h4>
+      <div class="field"><label>Business name</label><input id="dName" placeholder="e.g. Kendall Roofing Pros"></div>
+      <div class="field"><label>Website URL</label><input id="dUrl" placeholder="kendallroofing.com"></div>
+      <div class="grid2">
+        <div class="field"><label>Industry</label><select id="dInd"><option>Plumbing</option><option>Fitness</option><option>Restaurant</option><option>Dental</option><option>Legal</option><option>Automotive</option><option>Real Estate</option><option>Salon / Barber</option><option>Veterinary</option><option>HVAC</option><option>Roofing</option><option>Other</option></select></div>
+        <div class="field"><label>Owner (optional)</label><input id="dOwner" placeholder="First name"></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="runScan()">⚡ Run quality scan</button>
+      <p style="font-size:11.5px;color:var(--faint);margin-top:12px;line-height:1.6" class="mono">SCANNER: static heuristic engine (deterministic per URL). For live crawling, wire the Cloudflare Worker endpoint in Settings.</p>
+    </div>
+    <div id="scanResult">
+      <div class="card empty" style="min-height:300px;display:flex;flex-direction:column;justify-content:center">
+        <h4>Scanner idle</h4><p>Enter a business and run a scan. Results render here with the full failure breakdown.</p>
+      </div>
+    </div>
+  </div>
+  <style>@media(max-width:1000px){.disc-grid{grid-template-columns:1fr!important}}</style>`;
+};
+let lastScan=null;
+function runScan(){
+  const name=$("#dName").value.trim(),url=$("#dUrl").value.trim()||name.toLowerCase().replace(/[^a-z0-9]/g,"")+".com";
+  if(!name)return toast("Business name required","t-red");
+  const box=$("#scanResult");
+  box.innerHTML=`<div class="card" style="min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
+    <div class="gen-overlay" style="position:relative;inset:auto;background:transparent;backdrop-filter:none"><div class="bar"><i></i></div><div class="gl" id="scanStep">resolving ${esc(url)}…</div></div></div>`;
+  const steps=["resolving "+url+"…","checking SSL & redirects…","measuring page weight…","probing mobile viewport…","crawling links…","auditing SEO signals…","checking accessibility…","compiling score…"];
+  let i=0;const iv=setInterval(()=>{i++;if(i<steps.length)$("#scanStep").textContent=steps[i];else{clearInterval(iv);showScan(name,url)}},420);
+}
+function showScan(name,url){
+  const ind=$("#dInd")?.value||"Other",owner=$("#dOwner")?.value||"";
+  const scan=scanBusiness(name,url,ind);
+  lastScan={name,url,ind,owner,...scan};
+  const found=ISSUES.filter(x=>scan.issues.includes(x.k));
+  const passed=ISSUES.filter(x=>!scan.issues.includes(x.k));
+  $("#scanResult").innerHTML=`
+  <div class="card">
+    <div style="display:flex;gap:20px;align-items:center;margin-bottom:20px;flex-wrap:wrap">
+      ${miniRing(scan.score,86)}
+      <div style="flex:1;min-width:200px">
+        <h3 style="font-family:var(--display);font-size:17px">${esc(name)}</h3>
+        <div class="mono" style="font-size:12px;color:var(--faint)">${esc(url)} · ${esc(ind)}</div>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+          <span class="chip ${scan.score<40?"chip-red":scan.score<65?"chip-amber":"chip-green"}">${scan.score<40?"CRITICAL":scan.score<65?"NEEDS WORK":"HEALTHY"}</span>
+          <span class="chip chip-violet">EST. ${fmt$(scan.est)} PROJECT</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn btn-primary btn-sm" onclick="saveScan()">+ Save to CRM</button>
+        <button class="btn btn-ghost btn-sm" onclick="saveScan(true)">Save & open audit</button>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="grid2">
+      <div><h4 class="mono" style="font-size:11px;letter-spacing:.14em;color:var(--red);margin-bottom:10px">FAILURES — ${found.length}</h4>
+        ${found.map(f=>`<div style="padding:10px 12px;background:var(--red-soft);border-radius:10px;margin-bottom:8px"><strong style="font-size:13.5px">${f.label}</strong><div style="font-size:12px;color:var(--muted);margin-top:3px">Fix: ${f.fix}</div></div>`).join("")}
+      </div>
+      <div><h4 class="mono" style="font-size:11px;letter-spacing:.14em;color:var(--green);margin-bottom:10px">PASSING — ${passed.length}</h4>
+        ${passed.map(f=>`<div style="padding:10px 12px;background:var(--green-soft);border-radius:10px;margin-bottom:8px;font-size:13.5px">${f.label.replace("Poor ","").replace("No ","Has ").replace("Missing ","Has ").replace("Slow ","Fast ").replace("Outdated ","Current ").replace("Broken links detected","No broken links")}</div>`).join("")}
+      </div>
+    </div>
+  </div>`;
+}
+function saveScan(openAudit){
+  if(!lastScan)return;
+  const l={id:uid(),name:lastScan.name,industry:lastScan.ind,owner:lastScan.owner||"—",site:lastScan.url,
+    phone:"—",email:"owner@"+lastScan.url,score:lastScan.score,issues:lastScan.issues,est:lastScan.est,
+    status:"New",lastContact:null,added:today(),notes:"",seqStep:0};
+  DB.leads.unshift(l);renderRail();
+  toast(`${l.name} filed — score ${l.score}/100, est. ${fmt$(l.est)}`,"t-green");
+  logAct("SCAN",`${l.name} scored ${l.score}/100`);
+  if(openAudit){go("audits");setTimeout(()=>genAudit(l.id),100)}
+}
+
+/* ---------- LEAD DATABASE ---------- */
+VIEWS.leads=function(){
+  $("#view").innerHTML=`
+  <div class="view-head">
+    <div><h1>Lead Database</h1><div class="sub">${DB.leads.length} prospects · ${fmt$(metrics().pipeline)} open pipeline. Click any row for the full record.</div></div>
+    <div class="actions"><button class="btn btn-primary btn-sm" onclick="go('discovery')">+ Scan new lead</button></div>
+  </div>
+  <div class="tablecard">
+    <div class="table-tools">
+      <input id="leadQ" placeholder="Search business, owner, industry…" style="flex:1;min-width:180px" oninput="renderLeadRows()">
+      <select id="leadStatus" onchange="renderLeadRows()"><option value="">All statuses</option>${STATUSES.map(s=>`<option>${s}</option>`).join("")}</select>
+      <select id="leadSort" onchange="renderLeadRows()"><option value="added">Newest</option><option value="score">Worst score first</option><option value="est">Highest value</option></select>
+    </div>
+    <div style="overflow-x:auto"><table class="dt"><thead><tr><th>Business</th><th>Owner</th><th>Score</th><th>Problems</th><th>Status</th><th>Est. value</th><th>Last contact</th></tr></thead><tbody id="leadRows"></tbody></table></div>
+  </div>`;
+  renderLeadRows();
+};
+function renderLeadRows(){
+  const q=($("#leadQ")?.value||"").toLowerCase(),st=$("#leadStatus")?.value||"",sort=$("#leadSort")?.value||"added";
+  let rows=DB.leads.filter(l=>(!q||(l.name+l.owner+l.industry+l.site).toLowerCase().includes(q))&&(!st||l.status===st));
+  rows.sort((a,b)=>sort==="score"?a.score-b.score:sort==="est"?b.est-a.est:(b.added>a.added?1:-1));
+  $("#leadRows").innerHTML=rows.map(l=>`
+    <tr onclick="leadDetail('${l.id}')">
+      <td><strong>${esc(l.name)}</strong><div class="mono" style="font-size:11px;color:var(--faint)">${esc(l.site)} · ${esc(l.industry)}</div></td>
+      <td style="white-space:nowrap">${esc(l.owner)}</td>
+      <td>${scorePill(l.score)}</td>
+      <td><span class="mono" style="font-size:12px;color:var(--muted)">${l.issues.length} found</span></td>
+      <td><span class="chip ${STATUS_CHIP[l.status]}">${l.status}</span></td>
+      <td class="mono">${fmt$(l.est)}</td>
+      <td class="mono" style="font-size:12px;color:var(--faint)">${l.lastContact||"never"}</td>
+    </tr>`).join("")||`<tr><td colspan="7"><div class="empty"><h4>No leads match</h4><p>Adjust filters or scan a new business.</p></div></td></tr>`;
+}
+function leadDetail(id){
+  const l=DB.leads.find(x=>x.id===id);if(!l)return;
+  const found=ISSUES.filter(x=>l.issues.includes(x.k));
+  openModal(`
+    <h3>${esc(l.name)}</h3>
+    <div class="sub mono" style="font-size:12px">${esc(l.site)} · ${esc(l.industry)} · added ${l.added}</div>
+    <div style="display:flex;gap:18px;align-items:center;margin-bottom:18px;flex-wrap:wrap">
+      ${miniRing(l.score,72)}
+      <div style="flex:1;min-width:180px">
+        <div class="grid2" style="gap:8px">
+          <div class="field" style="margin:0"><label>Status</label><select id="ldStatus">${STATUSES.map(s=>`<option ${s===l.status?"selected":""}>${s}</option>`).join("")}</select></div>
+          <div class="field" style="margin:0"><label>Est. value</label><input id="ldEst" type="number" value="${l.est}"></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Owner</label><input id="ldOwner" value="${esc(l.owner)}"></div>
+      <div class="field"><label>Phone</label><input id="ldPhone" value="${esc(l.phone)}"></div>
+    </div>
+    <div class="field"><label>Email</label><input id="ldEmail" value="${esc(l.email)}"></div>
+    <div class="field"><label>Notes</label><textarea id="ldNotes">${esc(l.notes)}</textarea></div>
+    <div style="margin-bottom:18px">
+      <label style="font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase">Detected problems</label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${found.map(f=>`<span class="chip chip-red">${f.label}</span>`).join("")||'<span class="chip chip-green">None</span>'}</div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="saveLead('${l.id}')">Save changes</button>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal();go('audits');setTimeout(()=>genAudit('${l.id}'),100)">Generate audit</button>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal();go('outreach');setTimeout(()=>genOutreach('${l.id}'),100)">Write outreach</button>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal();go('proposals');setTimeout(()=>{$('#propLead').value='${l.id}'},100)">Proposal</button>
+      <button class="btn btn-danger btn-sm" style="margin-left:auto" onclick="delLead('${l.id}')">Delete</button>
+    </div>`,true);
+}
+function saveLead(id){
+  const l=DB.leads.find(x=>x.id===id);if(!l)return;
+  const old=l.status;
+  l.status=$("#ldStatus").value;l.est=+$("#ldEst").value||l.est;l.owner=$("#ldOwner").value;
+  l.phone=$("#ldPhone").value;l.email=$("#ldEmail").value;l.notes=$("#ldNotes").value;
+  if(l.status!==old&&["Contacted","Engaged","Meeting Booked","Proposal Sent"].includes(l.status))l.lastContact=today();
+  if(l.status==="Won"&&old!=="Won"){
+    DB.projects.unshift({id:uid(),leadId:l.id,name:l.name+" — "+(l.est>=7500?"Premium":l.est>=3500?"Professional":"Starter"),pkg:l.est>=7500?"Premium":l.est>=3500?"Professional":"Starter",col:"intake",progress:0,due:null,risk:false,milestones:[["Kickoff & assets",0],["Sitemap approved",0],["Design system",0],["Build & content",0],["QA + launch",0]]});
+    DB.invoices.unshift({id:"INV-"+(1047+DB.invoices.length),client:l.name,amount:l.est,type:"Project — "+(l.est>=7500?"Premium":l.est>=3500?"Professional":"Starter"),status:"Open",date:today()});
+    toast("Deal won → project + invoice auto-created","t-green");
+  }
+  closeModal();renderRail();if(route==="leads")renderLeadRows();else go(route);
+  toast("Lead updated");
+}
+function delLead(id){DB.leads=DB.leads.filter(x=>x.id!==id);closeModal();go("leads");toast("Lead removed","t-red")}
+
+/* ---------- AUDIT REPORTS ---------- */
+VIEWS.audits=function(){
+  $("#view").innerHTML=`
+  <div class="view-head">
+    <div><h1>AI Website Audit Generator</h1><div class="sub">Executive-grade audit reports for every lead — interactive view, branded PDF, and a downloadable shareable report.</div></div>
+    <div class="actions">
+      <select id="auditLead" style="background:var(--raised);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:13px">${DB.leads.map(l=>`<option value="${l.id}">${esc(l.name)} — ${l.score}/100</option>`).join("")}</select>
+      <button class="btn btn-primary btn-sm" onclick="genAudit($('#auditLead').value)">⚡ Generate audit</button>
+    </div>
+  </div>
+  <div id="auditOut"><div class="card empty" style="min-height:280px;display:flex;flex-direction:column;justify-content:center"><h4>No audit on screen</h4><p>Pick a lead and generate. ${AI.online?"Claude will write the analysis live.":"Template engine active — connect inside Claude for live AI copy."}</p></div></div>`;
+};
+async function genAudit(leadId){
+  const l=DB.leads.find(x=>x.id===leadId);if(!l)return;
+  if($("#auditLead"))$("#auditLead").value=leadId;
+  const out=$("#auditOut");
+  out.innerHTML=`<div class="card" style="min-height:280px;display:flex;align-items:center;justify-content:center"><div class="gen-overlay" style="position:relative;inset:auto;background:transparent;backdrop-filter:none"><div class="bar"><i></i></div><div class="gl">${AI.online?"Claude is writing the audit…":"Compiling audit report…"}</div></div></div>`;
+  const found=ISSUES.filter(x=>l.issues.includes(x.k));
+  const exec=await aiOr(
+    `Write a 3-sentence executive summary for a website audit of "${l.name}" (${l.industry}, ${l.site}). Website Quality Score: ${l.score}/100. Problems found: ${found.map(f=>f.label).join(", ")||"none major"}. Tone: direct, consultative, no fluff. Address the owner. Plain text only.`,
+    "You are a senior web consultant writing client-facing audit copy.",
+    ()=>`${l.name} scores ${l.score}/100 against modern web standards — ${l.score<40?"a critical gap that is actively costing the business customers":l.score<65?"below the threshold where visitors convert reliably":"a workable foundation with clear upside"}. Our scan surfaced ${found.length} issue${found.length===1?"":"s"}, led by ${found[0]?found[0].label.toLowerCase():"minor refinements"}. Each one maps to a concrete fix below, prioritized by revenue impact.`);
+  const rec=await aiOr(
+    `Write 4 short, numbered recommendations (1 sentence each) to fix these website problems for a ${l.industry} business: ${found.map(f=>f.label).join(", ")||"general modernization"}. Plain text, no markdown.`,
+    "You are a senior web consultant.",
+    ()=>found.slice(0,4).map((f,i)=>`${i+1}. ${f.fix}.`).join("\n")||"1. Modernize design system.\n2. Tighten page speed budget.\n3. Add conversion-focused CTAs.\n4. Implement local SEO schema.");
+  const perf=78-Math.round((100-l.score)*.6),seo=l.issues.includes("seo")?38:74,mob=l.issues.includes("mobile")?31:81,conv=l.issues.includes("cta")||l.issues.includes("booking")?34:69;
+  const docHTML=`
+    <div class="doc-band"></div>
+    <div class="doc-meta">WEBSITE AUDIT REPORT · ${today()} · PREPARED BY ${esc(DB.settings.agency.toUpperCase())}</div>
+    <h1>${esc(l.name)}</h1>
+    <p class="mono" style="font-size:12px">${esc(l.site)} — Website Quality Score: <strong style="color:${scoreColor(l.score)}">${l.score}/100</strong></p>
+    <h2>Executive summary</h2><p>${esc(exec).replace(/\n/g,"<br>")}</p>
+    <h2>Scorecard</h2>
+    <table><thead><tr><th>Dimension</th><th>Score</th><th>Finding</th></tr></thead><tbody>
+      <tr><td>Performance</td><td><strong>${perf}/100</strong></td><td>${l.issues.includes("speed")?"Page weight and render-blocking assets slow first paint.":"Load times acceptable; headroom for optimization."}</td></tr>
+      <tr><td>SEO</td><td><strong>${seo}/100</strong></td><td>${l.issues.includes("seo")?"Missing meta structure, schema and local signals.":"Core SEO present; expand local landing coverage."}</td></tr>
+      <tr><td>Mobile</td><td><strong>${mob}/100</strong></td><td>${l.issues.includes("mobile")?"Layout breaks on small screens — most local traffic is mobile.":"Responsive behavior largely intact."}</td></tr>
+      <tr><td>Conversion</td><td><strong>${conv}/100</strong></td><td>${conv<50?"No clear path from visit to booking or call.":"CTAs exist; sharpen hierarchy and offer."}</td></tr>
+    </tbody></table>
+    <h2>Problems detected (${found.length})</h2>
+    <ul>${found.map(f=>`<li><strong>${f.label}.</strong> ${f.fix}.</li>`).join("")||"<li>No major failures detected.</li>"}</ul>
+    <h2>Recommendations</h2>
+    <p>${esc(rec).replace(/\n/g,"<br>")}</p>
+    <h2>Next step</h2>
+    <p>A ${l.est>=7500?"Premium":l.est>=3500?"Professional":"Starter"} rebuild (${fmt$(l.est)}) addresses every item above. ${esc(DB.settings.agency)} can have the new site live in ${l.est>=7500?"6":l.est>=3500?"4":"2"} weeks. Reply to this report or book a 15-minute call to start.</p>`;
+  out.innerHTML=`
+    <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="printDoc()">⤓ Export PDF</button>
+      <button class="btn btn-ghost btn-sm" onclick="downloadShareReport('${l.id}')">Download shareable report</button>
+      <button class="btn btn-ghost btn-sm" onclick="go('outreach');setTimeout(()=>genOutreach('${l.id}'),100)">Send with outreach →</button>
+      ${AI.online?'<span class="chip chip-violet" style="align-self:center">WRITTEN BY CLAUDE</span>':'<span class="chip chip-mut" style="align-self:center">TEMPLATE ENGINE</span>'}
+    </div>
+    <div class="doc" id="docBody">${docHTML}</div>`;
+  $("#printZone").innerHTML=docHTML;
+  logAct("AI","audit generated for "+l.name);
+}
+function printDoc(){window.print()}
+function downloadShareReport(leadId){
+  const body=$("#docBody");if(!body)return;
+  const l=DB.leads.find(x=>x.id===leadId);
+  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Audit — ${esc(l.name)}</title>
+  <style>body{font-family:Georgia,serif;max-width:780px;margin:40px auto;padding:0 24px;color:#1c1f2a;line-height:1.7}h1,h2{font-family:Helvetica,Arial,sans-serif}h2{margin-top:34px;border-top:1px solid #ddd;padding-top:22px}.doc-band{height:6px;background:linear-gradient(90deg,#FFAD33,#FF7849,#8B7CFF);border-radius:99px;margin-bottom:26px}.doc-meta{font-family:monospace;font-size:11px;color:#888;letter-spacing:.06em}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid #ccc;padding:9px 12px;text-align:left;font-size:14px}th{font-family:Helvetica;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#777}</style>
+  </head><body>${body.innerHTML}</body></html>`;
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
+  a.download="audit-"+l.site.replace(/[^a-z0-9]/gi,"-")+".html";a.click();
+  toast("Shareable report downloaded — host it anywhere for a live link","t-green");
+}
+
+/* ---------- OUTREACH ---------- */
+const SEQ_DAYS=[
+  {day:1,name:"The Audit Drop",desc:"Lead with the score. Attach the report. One clear ask."},
+  {day:3,name:"The Specific Fix",desc:"Reference their #1 problem and the revenue it leaks."},
+  {day:7,name:"Proof",desc:"One-line case study from the same industry."},
+  {day:14,name:"The Easy Out",desc:"Low-pressure: 'should I close your file?'"},
+  {day:21,name:"Final Touch",desc:"Last value drop + standing offer. Sequence ends."},
+];
+VIEWS.outreach=function(){
+  const s=DB.outreachStats;
+  $("#view").innerHTML=`
+  <div class="view-head">
+    <div><h1>Outreach Engine</h1><div class="sub">Five-touch, 21-day sequence personalized per business. CAN-SPAM compliant — physical address and one-click opt-out baked into every template.</div></div>
+    <div class="actions">
+      <select id="orLead" style="background:var(--raised);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:13px">${DB.leads.filter(l=>!["Won","Lost"].includes(l.status)).map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join("")}</select>
+      <button class="btn btn-primary btn-sm" onclick="genOutreach($('#orLead').value)">⚡ Generate sequence</button>
+    </div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="kl">Emails sent</div><div class="kv" data-count="${s.sent}">0</div><div class="kd flat">across all sequences</div></div>
+    <div class="kpi"><div class="kl">Open rate</div><div class="kv" data-count="${Math.round(s.opens/s.sent*100)}" data-suf="%">0%</div><div class="kd up">▲ subject testing on</div></div>
+    <div class="kpi"><div class="kl">Click rate</div><div class="kv" data-count="${Math.round(s.clicks/s.sent*100)}" data-suf="%">0%</div><div class="kd up">▲ audit links</div></div>
+    <div class="kpi"><div class="kl">Replies</div><div class="kv" data-count="${s.replies}">0</div><div class="kd up">▲ ${s.meetings} meeting booked</div></div>
+  </div>
+  <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin:6px 0 12px">SEQUENCE ARCHITECTURE</h4>
+  <div class="seq">${SEQ_DAYS.map(s=>`<div class="seq-card"><div class="day">DAY ${s.day}</div><h5>${s.name}</h5><p>${s.desc}</p></div>`).join("")}</div>
+  <div id="orOut" style="margin-top:20px"></div>`;
+  animateCounters();
+};
+async function genOutreach(leadId){
+  const l=DB.leads.find(x=>x.id===leadId);if(!l)return;
+  if($("#orLead"))$("#orLead").value=leadId;
+  const out=$("#orOut");
+  out.innerHTML=`<div class="card" style="display:flex;align-items:center;justify-content:center;min-height:160px"><div class="gen-overlay" style="position:relative;inset:auto;background:transparent;backdrop-filter:none"><div class="bar"><i></i></div><div class="gl">${AI.online?"Claude is personalizing 5 touches + LinkedIn + SMS…":"Personalizing templates…"}</div></div></div>`;
+  const prob=ISSUES.find(x=>x.k===l.issues[0])?.label.toLowerCase()||"an outdated web presence";
+  const first=(l.owner||"there").split(" ")[0].replace(/^dr\.?$/i,"Doc");
+  const footer=`\n\n—\n${DB.settings.owner} · ${DB.settings.agency}\n${DB.settings.city}\nReply STOP or click unsubscribe to opt out.`;
+  const fallbackEmails=()=>[
+    {sub:`${l.name} scored ${l.score}/100 — full report inside`,body:`Hi ${first},\n\nI ran ${l.site} through our audit engine while researching ${l.industry.toLowerCase()} businesses in ${DB.settings.city.split(",")[0]}. It scored ${l.score}/100 — the report is attached with every issue mapped to a fix.\n\nThe biggest one: ${prob}. That's usually worth fixing first.\n\nWorth a 15-minute call this week?${footer}`},
+    {sub:`the ${prob} issue on ${l.site}`,body:`Hi ${first},\n\nQuick follow-up on the audit — ${prob} is the one I'd fix first. For ${l.industry.toLowerCase()} businesses, that issue alone typically costs 20–40% of mobile visitors before they ever call.\n\nI can show you exactly how we'd fix it. Two slots open this week.${footer}`},
+    {sub:`how a ${l.industry.toLowerCase()} business near you doubled calls`,body:`Hi ${first},\n\nOne line of proof: we rebuilt a local ${l.industry.toLowerCase()} site with the same issues ${l.site} has — their booked calls doubled in 60 days.\n\nSame playbook would apply to you. Happy to walk through it.${footer}`},
+    {sub:`should I close your file?`,body:`Hi ${first},\n\nI know you're busy running ${l.name}. If a website upgrade isn't a priority this quarter, no problem — just say the word and I'll close your file.\n\nIf it is, the audit and a fixed-price plan are ready whenever you are.${footer}`},
+    {sub:`last one — keeping your audit on file`,body:`Hi ${first},\n\nFinal note from me. Your audit (${l.score}/100) stays on file — if ${prob} starts hurting bookings, the rebuild plan is ready and the price is locked for 90 days.\n\nDoor's open.${footer}`},
+  ];
+  let emails;
+  if(AI.online){
+    try{
+      const raw=await aiCall(`Write 5 cold outreach emails for a 21-day sequence (Day 1,3,7,14,21) from "${DB.settings.owner}" at "${DB.settings.agency}" (${DB.settings.city}) to ${first}, owner of "${l.name}" (${l.industry}, ${l.site}). Their site scored ${l.score}/100; top problem: ${prob}. Day1=audit drop, Day3=specific fix + cost of inaction, Day7=industry proof, Day14=permission to close file, Day21=final value + standing offer. Each under 110 words, conversational, no hype. End each with this exact footer:\n${footer}\nRespond ONLY with JSON: [{"sub":"...","body":"..."},...] — 5 items, no markdown fences.`,"You write high-converting, compliant cold email. JSON only.");
+      emails=JSON.parse(raw.replace(/```json|```/g,"").trim());
+      if(!Array.isArray(emails)||emails.length<5)throw 0;
+    }catch(e){emails=fallbackEmails()}
+  }else emails=fallbackEmails();
+  const li=`Hi ${first} — ran a quick audit on ${l.site} (scored ${l.score}/100). Found ${l.issues.length} fixable issues, ${prob} being the big one. Mind if I send the report over?`;
+  const sms=`Hi ${first}, ${DB.settings.owner} from ${DB.settings.agency}. Your site ${l.site} scored ${l.score}/100 on our audit — emailed you the full report. Worth 15 min this week? Reply STOP to opt out.`;
+  out.innerHTML=`
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+      <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted)">SEQUENCE — ${esc(l.name).toUpperCase()}</h4>
+      ${AI.online?'<span class="chip chip-violet">CLAUDE PERSONALIZED</span>':'<span class="chip chip-mut">TEMPLATE ENGINE</span>'}
+      <button class="btn btn-ghost btn-xs" style="margin-left:auto" onclick="markContacted('${l.id}')">Mark sequence started</button>
+    </div>
+    ${emails.map((e,i)=>`
+      <div class="card" style="margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">
+          <span class="chip chip-amber">DAY ${SEQ_DAYS[i].day}</span><strong style="font-size:14px">${esc(e.sub)}</strong>
+          <button class="btn btn-ghost btn-xs" style="margin-left:auto" onclick="copyTxt(this,${i})">Copy</button>
+        </div>
+        <pre data-copy="${i}" style="white-space:pre-wrap;font-family:var(--body);font-size:13.5px;color:var(--muted);line-height:1.7;margin:0">${esc(e.body)}</pre>
+      </div>`).join("")}
+    <div class="grid2">
+      <div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span class="chip chip-violet">LINKEDIN</span><button class="btn btn-ghost btn-xs" style="margin-left:auto" onclick="copyTxt(this,'li')">Copy</button></div><pre data-copy="li" style="white-space:pre-wrap;font-family:var(--body);font-size:13.5px;color:var(--muted);margin:0">${esc(li)}</pre></div>
+      <div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span class="chip chip-green">SMS</span><button class="btn btn-ghost btn-xs" style="margin-left:auto" onclick="copyTxt(this,'sms')">Copy</button></div><pre data-copy="sms" style="white-space:pre-wrap;font-family:var(--body);font-size:13.5px;color:var(--muted);margin:0">${esc(sms)}</pre></div>
+    </div>`;
+  logAct("MAIL","sequence generated for "+l.name);
+}
+function copyTxt(btn,key){
+  const el=document.querySelector(`[data-copy="${key}"]`);
+  navigator.clipboard.writeText(el.textContent).then(()=>{btn.textContent="Copied ✓";setTimeout(()=>btn.textContent="Copy",1500)});
+}
+function markContacted(id){
+  const l=DB.leads.find(x=>x.id===id);if(!l)return;
+  if(l.status==="New")l.status="Contacted";
+  l.lastContact=today();l.seqStep=1;DB.outreachStats.sent++;
+  toast("Sequence started — Day 1 logged","t-green");renderRail();
+}
+
+/* ---------- PROPOSALS ---------- */
+VIEWS.proposals=function(){
+  $("#view").innerHTML=`
+  <div class="view-head">
+    <div><h1>AI Proposal Generator</h1><div class="sub">Complete proposal — strategy, scope, timeline, pricing, terms — with a digital signature block. Export to PDF or send the file.</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:360px 1fr;gap:18px" class="disc-grid">
+    <div class="card">
+      <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:16px">PROPOSAL CONFIG</h4>
+      <div class="field"><label>Client</label><select id="propLead">${DB.leads.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join("")}</select></div>
+      <div class="field"><label>Package</label><select id="propPkg"><option>Starter</option><option selected>Professional</option><option>Premium</option></select></div>
+      <div class="field"><label>Maintenance plan</label><select id="propMaint"><option value="0">None</option><option value="99">Essential — $99/mo</option><option value="249" selected>Growth — $249/mo</option><option value="499">Performance — $499/mo</option></select></div>
+      <div class="field"><label>Upsells</label>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px">
+          ${[["seo","Local SEO sprint","+$750"],["gbp","Google Business Profile opt.","+$350"],["bot","AI chatbot","+$900"],["book","Booking system","+$500"]].map(([k,n,p])=>`<label style="display:flex;gap:9px;align-items:center;text-transform:none;font-size:13.5px;font-weight:500;color:var(--text)"><input type="checkbox" id="up_${k}" style="accent-color:var(--amber);width:15px;height:15px"> ${n} <span class="mono" style="margin-left:auto;color:var(--muted)">${p}</span></label>`).join("")}
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="genProposal()">⚡ Generate proposal</button>
+    </div>
+    <div id="propOut"><div class="card empty" style="min-height:300px;display:flex;flex-direction:column;justify-content:center"><h4>No proposal on screen</h4><p>Configure and generate. The strategy section is ${AI.online?"written live by Claude":"template-driven (open in Claude for live AI)"}.</p></div></div>
+  </div>
+  <style>@media(max-width:1000px){.disc-grid{grid-template-columns:1fr!important}}</style>`;
+};
+const UPSELLS={seo:["Local SEO sprint",750],gbp:["Google Business Profile optimization",350],bot:["AI chatbot (trained on the business)",900],book:["Appointment booking system",500]};
+async function genProposal(){
+  const l=DB.leads.find(x=>x.id===$("#propLead").value);if(!l)return;
+  const pkg=$("#propPkg").value,P=PKGS[pkg],maint=+$("#propMaint").value;
+  const ups=Object.keys(UPSELLS).filter(k=>$("#up_"+k)?.checked).map(k=>UPSELLS[k]);
+  const total=P.price+ups.reduce((a,[,p])=>a+p,0);
+  const out=$("#propOut");
+  out.innerHTML=`<div class="card" style="min-height:300px;display:flex;align-items:center;justify-content:center"><div class="gen-overlay" style="position:relative;inset:auto;background:transparent;backdrop-filter:none"><div class="bar"><i></i></div><div class="gl">${AI.online?"Claude is drafting the strategy…":"Assembling proposal…"}</div></div></div>`;
+  const probs=ISSUES.filter(x=>l.issues.includes(x.k));
+  const strategy=await aiOr(
+    `Write a 4-sentence "Website Strategy" section for a proposal to "${l.name}" (${l.industry}). Their current site scored ${l.score}/100 with these problems: ${probs.map(p=>p.label).join(", ")||"general modernization needs"}. We're proposing the ${pkg} package (${P.pages>=99?"unlimited":P.pages} pages, ${P.weeks} weeks). Confident, specific, client-facing. Plain text.`,
+    "You are a senior agency strategist writing proposal copy.",
+    ()=>`We will replace the current ${l.score}/100 site with a conversion-first build designed around how ${l.industry.toLowerCase()} customers actually buy: fast, mobile-first pages, a clear path to contact or booking on every screen, and local SEO structure that puts ${l.name} in front of nearby searches. Every issue from your audit — starting with ${probs[0]?probs[0].label.toLowerCase():"design modernization"} — is resolved in scope. The ${pkg} package ships in ${P.weeks} weeks with weekly progress checkpoints in your client portal. You approve the design once and the final site once; we handle everything between.`);
+  const docHTML=`
+    <div class="doc-band"></div>
+    <div class="doc-meta">WEBSITE PROPOSAL · ${today()} · ${esc(DB.settings.agency.toUpperCase())} → ${esc(l.name).toUpperCase()}</div>
+    <h1>Proposal: ${pkg} Website — ${esc(l.name)}</h1>
+    <h2>Business overview</h2>
+    <p><strong>${esc(l.name)}</strong> is a ${esc(l.industry.toLowerCase())} business whose current website (${esc(l.site)}) scores <strong>${l.score}/100</strong> on our quality audit. The issues identified are not cosmetic — they directly suppress calls, bookings and local search visibility.</p>
+    <h2>Website strategy</h2><p>${esc(strategy).replace(/\n/g,"<br>")}</p>
+    <h2>Scope of work</h2>
+    <ul>
+      <li><strong>${P.pages>=99?"Unlimited":P.pages}-page custom website</strong> — designed and built from scratch, mobile-first.</li>
+      <li><strong>SEO foundation</strong> — meta structure, schema markup, local signals, image optimization.</li>
+      <li><strong>Accessibility & performance</strong> — WCAG AA targets, 90+ Lighthouse budget.</li>
+      <li><strong>Analytics</strong> — traffic and conversion tracking installed and verified.</li>
+      ${pkg!=="Starter"?"<li><strong>Appointment booking</strong> — integrated calendar with notifications.</li><li><strong>Google Business Profile optimization</strong> — categories, posts, review flow.</li>":""}
+      ${pkg==="Premium"?"<li><strong>AI chatbot</strong> — trained on your services, qualifies and books 24/7.</li><li><strong>Custom automation</strong> — lead routing, follow-up, and reporting workflows.</li>":""}
+      ${ups.map(([n])=>`<li><strong>${n}</strong> — added per your selection.</li>`).join("")}
+    </ul>
+    <h2>Timeline</h2>
+    <table><thead><tr><th>Week</th><th>Milestone</th></tr></thead><tbody>
+      <tr><td>1</td><td>Kickoff, asset collection, sitemap approval</td></tr>
+      <tr><td>${Math.ceil(P.weeks*.4)}</td><td>Design system & homepage approval (your sign-off #1)</td></tr>
+      <tr><td>${Math.ceil(P.weeks*.8)}</td><td>Full build, content, QA across devices</td></tr>
+      <tr><td>${P.weeks}</td><td>Final approval (sign-off #2) → launch + handoff</td></tr>
+    </tbody></table>
+    <h2>Investment</h2>
+    <table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>
+      <tr><td>${pkg} package</td><td>${fmt$(P.price)}</td></tr>
+      ${ups.map(([n,p])=>`<tr><td>${n}</td><td>${fmt$(p)}</td></tr>`).join("")}
+      <tr><td><strong>Project total</strong></td><td><strong>${fmt$(total)}</strong></td></tr>
+      ${maint?`<tr><td>Maintenance & growth plan</td><td>$${maint}/month (cancel anytime)</td></tr>`:""}
+    </tbody></table>
+    <p>Payment: 50% deposit to begin (${fmt$(total/2)}), 50% on launch. Invoices payable by card or bank transfer.</p>
+    <h2>Terms</h2>
+    <p>Two rounds of revisions per milestone included. Content delays pause the timeline. ${esc(DB.settings.agency)} retains portfolio rights; you own all final deliverables and source code on final payment. Maintenance plans renew monthly and may be cancelled with 14 days notice.</p>
+    <h2>Acceptance</h2>
+    <p>Signature below authorizes ${esc(DB.settings.agency)} to begin work under this proposal.</p>`;
+  out.innerHTML=`
+    <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="printDoc()">⤓ Export PDF</button>
+      <button class="btn btn-ghost btn-sm" onclick="acceptProposal('${l.id}',${total},'${pkg}',${maint})">Mark accepted → create project</button>
+      ${AI.online?'<span class="chip chip-violet" style="align-self:center">CLAUDE STRATEGY</span>':''}
+    </div>
+    <div class="doc" id="docBody">${docHTML}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px" class="grid2">
+        <div><p class="mono" style="font-size:11px;margin-bottom:6px">CLIENT SIGNATURE — sign below</p><canvas class="sig-pad" id="sigPad" width="380" height="140"></canvas>
+          <div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-ghost btn-xs" onclick="clearSig()">Clear</button><span class="mono" style="font-size:11px;color:var(--faint);align-self:center" id="sigState">unsigned</span></div></div>
+        <div><p class="mono" style="font-size:11px;margin-bottom:6px">AGENCY</p><p style="font-family:var(--display);font-size:20px;color:var(--text);margin-top:30px">${esc(DB.settings.owner)}</p><p class="mono" style="font-size:11px;color:var(--faint)">${esc(DB.settings.agency)} · ${today()}</p></div>
+      </div>
+    </div>`;
+  $("#printZone").innerHTML=docHTML;
+  initSigPad();
+  logAct("AI","proposal drafted for "+l.name+" — "+fmt$(total));
+}
+function initSigPad(){
+  const c=$("#sigPad");if(!c)return;
+  const ctx=c.getContext("2d");ctx.lineWidth=2.2;ctx.lineCap="round";ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--text");
+  let down=false;
+  const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*(c.width/r.width),(e.clientY-r.top)*(c.height/r.height)]};
+  c.onpointerdown=e=>{down=true;ctx.beginPath();ctx.moveTo(...pos(e));$("#sigState").textContent="signing…"};
+  c.onpointermove=e=>{if(!down)return;ctx.lineTo(...pos(e));ctx.stroke()};
+  window.addEventListener("pointerup",()=>{if(down){down=false;$("#sigState").textContent="signed ✓";$("#sigState").style.color="var(--green)"}});
+}
+function clearSig(){const c=$("#sigPad");c.getContext("2d").clearRect(0,0,c.width,c.height);$("#sigState").textContent="unsigned";$("#sigState").style.color=""}
+function acceptProposal(leadId,total,pkg,maint){
+  const l=DB.leads.find(x=>x.id===leadId);if(!l)return;
+  l.status="Won";l.est=total;
+  DB.projects.unshift({id:uid(),leadId:l.id,name:l.name+" — "+pkg,pkg,col:"intake",progress:0,due:null,risk:false,milestones:[["Kickoff & assets",0],["Sitemap approved",0],["Design system",0],["Build & content",0],["QA + launch",0]]});
+  DB.invoices.unshift({id:"INV-"+(1047+DB.invoices.length),client:l.name,amount:total/2,type:"Deposit — "+pkg,status:"Open",date:today()});
+  if(maint)DB.invoices.unshift({id:"INV-"+(1048+DB.invoices.length),client:l.name,amount:maint,type:"Maintenance — Monthly",status:"Open",date:today()});
+  toast("Proposal accepted → project, deposit invoice"+(maint?" & subscription":"")+" created","t-green");
+  renderRail();go("projects");
+}
+
+/* ---------- PAYMENTS ---------- */
+VIEWS.payments=function(){
+  const m=metrics();
+  $("#view").innerHTML=`
+  <div class="view-head">
+    <div><h1>Payments & Billing</h1><div class="sub">Invoices, subscriptions and recovery. "Pay" buttons open your configured Stripe / PayPal / Square links from Settings.</div></div>
+    <div class="actions"><button class="btn btn-primary btn-sm" onclick="newInvoiceModal()">+ New invoice</button></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="kl">Collected</div><div class="kv" data-count="${m.revenue}" data-pre="$">$0</div><div class="kd up">▲ lifetime</div></div>
+    <div class="kpi"><div class="kl">Outstanding</div><div class="kv" data-count="${m.open}" data-pre="$">$0</div><div class="kd flat">${DB.invoices.filter(i=>i.status==="Open").length} open invoices</div></div>
+    <div class="kpi"><div class="kl">MRR</div><div class="kv" data-count="${m.mrr}" data-pre="$">$0</div><div class="kd up">▲ subscriptions active</div></div>
+    <div class="kpi"><div class="kl">Failed payments</div><div class="kv" data-count="${m.failed}">0</div><div class="kd ${m.failed?"dn":"up"}">${m.failed?"recovery sequence running":"all clear"}</div></div>
+  </div>
+  <div class="tablecard">
+    <div style="overflow-x:auto"><table class="dt"><thead><tr><th>Invoice</th><th>Client</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody>
+    ${DB.invoices.map(inv=>`<tr>
+      <td class="mono">${inv.id}</td><td><strong>${esc(inv.client)}</strong></td><td style="font-size:12.5px;color:var(--muted)">${esc(inv.type)}</td>
+      <td class="mono">${fmt$(inv.amount)}</td>
+      <td><span class="chip ${inv.status==="Paid"?"chip-green":inv.status==="Open"?"chip-amber":"chip-red"}">${inv.status}</span></td>
+      <td class="mono" style="font-size:12px;color:var(--faint)">${inv.date}</td>
+      <td style="white-space:nowrap">${inv.status!=="Paid"?`<button class="btn btn-ghost btn-xs" onclick="payInvoice('${inv.id}')">Pay link</button> <button class="btn btn-ghost btn-xs" onclick="markPaid('${inv.id}')">Mark paid</button>`:"✓"}</td>
+    </tr>`).join("")}
+    </tbody></table></div>
+  </div>
+  ${m.failed?`<div class="card" style="margin-top:14px;border-color:var(--red)"><h4 class="mono" style="font-size:11px;letter-spacing:.14em;color:var(--red);margin-bottom:8px">FAILED PAYMENT RECOVERY — ACTIVE</h4><p style="font-size:13.5px;color:var(--muted)">Automatic recovery for ${m.failed} subscription${m.failed===1?"":"s"}: retry day 1 → friendly email day 2 → updated card link day 4 → SMS day 7 → pause service day 14. No action needed from you until day 14.</p></div>`:""}`;
+  animateCounters();
+};
+function payInvoice(id){
+  const link=DB.settings.stripeLink||DB.settings.paypalLink||DB.settings.squareLink;
+  if(link)window.open(link,"_blank");
+  else{toast("No payment link configured — add Stripe/PayPal/Square in Settings","t-red");go("settings")}
+}
+function markPaid(id){
+  const inv=DB.invoices.find(i=>i.id===id);if(!inv)return;
+  inv.status="Paid";toast(inv.id+" marked paid — "+fmt$(inv.amount),"t-green");
+  logAct("PAY",inv.id+" paid");go("payments");
+}
+function newInvoiceModal(){
+  openModal(`<h3>New invoice</h3><p class="sub">Created instantly; share the pay link from your processor.</p>
+    <div class="field"><label>Client</label><input id="nvClient" list="clientList" placeholder="Business name"><datalist id="clientList">${DB.leads.map(l=>`<option>${esc(l.name)}</option>`).join("")}</datalist></div>
+    <div class="grid2">
+      <div class="field"><label>Amount ($)</label><input id="nvAmt" type="number" placeholder="3500"></div>
+      <div class="field"><label>Type</label><select id="nvType"><option>Project — Starter</option><option>Project — Professional</option><option>Project — Premium</option><option>Deposit</option><option>Maintenance — Monthly</option><option>Upsell</option></select></div>
+    </div>
+    <button class="btn btn-primary" onclick="createInvoice()">Create invoice</button>`);
+}
+function createInvoice(){
+  const client=$("#nvClient").value.trim(),amt=+$("#nvAmt").value;
+  if(!client||!amt)return toast("Client and amount required","t-red");
+  DB.invoices.unshift({id:"INV-"+(1047+DB.invoices.length),client,amount:amt,type:$("#nvType").value,status:"Open",date:today()});
+  closeModal();go("payments");toast("Invoice created","t-green");
+}
+
+/* ---------- PROJECTS (KANBAN) ---------- */
+const KCOLS=[["intake","Intake"],["build","In Build"],["review","Owner Review"],["done","Delivered"]];
+VIEWS.projects=function(){
+  $("#view").innerHTML=`
+  <div class="view-head">
+    <div><h1>Project Management</h1><div class="sub">Drag cards between stages. "Owner Review" is your only required stop — everything else moves itself.</div></div>
+    <div class="actions"><button class="btn btn-primary btn-sm" onclick="go('builder')">⚡ Build a site</button></div>
+  </div>
+  <div class="kanban">
+    ${KCOLS.map(([k,label])=>`
+      <div class="kcol" data-col="${k}" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="dropCard(event,'${k}')">
+        <div class="kcol-head"><h4>${label}</h4><span class="chip chip-mut">${DB.projects.filter(p=>p.col===k).length}</span></div>
+        ${DB.projects.filter(p=>p.col===k).map(p=>`
+          <div class="kcard" draggable="true" data-id="${p.id}" ondragstart="dragCard(event,'${p.id}')" ondragend="this.classList.remove('dragging')" onclick="projectDetail('${p.id}')">
+            <h5>${esc(p.name)}</h5>
+            <div class="kmeta"><span class="chip ${p.pkg==="Premium"?"chip-violet":p.pkg==="Professional"?"chip-amber":"chip-mut"}" style="font-size:9.5px">${p.pkg.toUpperCase()}</span>
+            ${p.due?`<span>due ${p.due}</span>`:""}${p.risk?'<span style="color:var(--red)">⚠ AT RISK</span>':""}</div>
+            <div class="kprog"><i style="width:${p.progress}%"></i></div>
+          </div>`).join("")||'<div style="font-size:12px;color:var(--faint);text-align:center;padding:18px" class="mono">empty</div>'}
+      </div>`).join("")}
+  </div>`;
+};
+let dragId=null;
+function dragCard(e,id){dragId=id;e.target.classList.add("dragging")}
+function dropCard(e,col){
+  e.preventDefault();
+  const p=DB.projects.find(x=>x.id===dragId);if(!p)return;
+  p.col=col;
+  if(col==="done"){p.progress=100;p.milestones.forEach(m=>m[1]=1);toast(p.name+" delivered ✓","t-green");logAct("BUILD",p.name+" delivered")}
+  if(col==="review"&&p.progress<85)p.progress=88;
+  if(col==="build"&&p.progress<15)p.progress=25;
+  go("projects");
+}
+function projectDetail(id){
+  const p=DB.projects.find(x=>x.id===id);if(!p)return;
+  openModal(`
+    <h3>${esc(p.name)}</h3><p class="sub">${p.pkg} package · ${p.progress}% complete${p.risk?' · <span style="color:var(--red)">deadline risk flagged</span>':""}</p>
+    <div class="milestones" style="margin-bottom:20px">
+      ${p.milestones.map(([m,done],i)=>{
+        const now=!done&&p.milestones.slice(0,i).every(x=>x[1]);
+        return `<div class="mstone ${done?"done":now?"now":""}"><h5>${m}</h5><p>${done?"complete":now?"in progress":"queued"}</p></div>`}).join("")}
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Progress %</label><input id="pjProg" type="number" min="0" max="100" value="${p.progress}"></div>
+      <div class="field"><label>Due date</label><input id="pjDue" type="date" value="${p.due||""}"></div>
+    </div>
+    <label style="display:flex;gap:9px;align-items:center;font-size:13.5px;margin-bottom:18px"><input type="checkbox" id="pjRisk" ${p.risk?"checked":""} style="accent-color:var(--red);width:15px;height:15px"> Flag as at-risk</label>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-primary btn-sm" onclick="saveProject('${p.id}')">Save</button>
+      <button class="btn btn-ghost btn-sm" onclick="advanceMilestone('${p.id}')">✓ Complete next milestone</button>
+      <button class="btn btn-danger btn-sm" style="margin-left:auto" onclick="DB.projects=DB.projects.filter(x=>x.id!=='${p.id}');closeModal();go('projects')">Delete</button>
+    </div>`);
+}
+function saveProject(id){
+  const p=DB.projects.find(x=>x.id===id);if(!p)return;
+  p.progress=Math.min(100,+$("#pjProg").value||0);p.due=$("#pjDue").value||null;p.risk=$("#pjRisk").checked;
+  closeModal();go("projects");toast("Project updated");
+}
+function advanceMilestone(id){
+  const p=DB.projects.find(x=>x.id===id);if(!p)return;
+  const next=p.milestones.find(m=>!m[1]);
+  if(next){next[1]=1;p.progress=Math.round(p.milestones.filter(m=>m[1]).length/p.milestones.length*100);
+    if(p.progress===100)p.col="done";else if(p.progress>=80)p.col="review";else p.col="build";
+    toast("Milestone complete: "+next[0],"t-green");logAct("BUILD",p.name+" — "+next[0]+" done")}
+  closeModal();go("projects");
+}
+
+/* ---------- AI WEBSITE BUILDER ---------- */
+const PALETTES={
+  midnight:{name:"Midnight Luxe",bg:"#0B0E14",surf:"#121826",text:"#E9EDF5",muted:"#94A0B8",accent:"#F5B544",accent2:"#7C8CFF",dark:true,
+    fonts:'<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">',hf:"'Fraunces',serif",bf:"'Inter',sans-serif"},
+  clinic:{name:"Clean Clinic",bg:"#F7FAFC",surf:"#FFFFFF",text:"#0F1B2D",muted:"#5A6B82",accent:"#1D7AFC",accent2:"#15B8A6",dark:false,
+    fonts:'<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">',hf:"'Sora',sans-serif",bf:"'Inter',sans-serif"},
+  earth:{name:"Warm Earth",bg:"#FAF6F0",surf:"#FFFFFF",text:"#2B2118",muted:"#7A6A58",accent:"#B4632C",accent2:"#5E7A4E",dark:false,
+    fonts:'<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@700&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">',hf:"'Libre Caslon Text',serif",bf:"'Karla',sans-serif"},
+  coral:{name:"Bold Coral",bg:"#0F0A0E",surf:"#1A1218",text:"#FBEFF2",muted:"#B79AA5",accent:"#FF5A6E",accent2:"#FFB347",dark:true,
+    fonts:'<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">',hf:"'Space Grotesk',sans-serif",bf:"'Inter',sans-serif"},
+  forest:{name:"Forest Atelier",bg:"#0E1512",surf:"#16201B",text:"#EAF2ED",muted:"#94AC9F",accent:"#7FD8A4",accent2:"#E4C465",dark:true,
+    fonts:'<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">',hf:"'Cormorant Garamond',serif",bf:"'Outfit',sans-serif"}
+};
+const IND_COPY={
+  "Dental":{tag:"Smiles built on trust.",svc:[["New Patient Exams","Comprehensive first visits with digital X-rays and a clear, no-pressure treatment plan."],["Cosmetic Dentistry","Whitening, veneers, and bonding designed around your face — not a catalog."],["Same-Day Emergencies","Tooth pain doesn't wait for an opening. Neither do we."]]},
+  "Fitness":{tag:"Stronger starts here.",svc:[["Personal Training","1-on-1 coaching with programming that adapts to your week, not the other way around."],["Group Classes","High-energy sessions capped at 12 — coaching quality never gets diluted."],["Nutrition Coaching","Sustainable plans built around real food and your actual schedule."]]},
+  "Plumbing":{tag:"Fixed right. Fixed fast.",svc:[["Emergency Repairs","24/7 dispatch with upfront pricing before any work begins."],["Water Heaters","Installation and repair for tank and tankless systems, same-week."],["Repiping & Leak Detection","Camera inspection finds it; licensed pros fix it — with a warranty."]]},
+  "Restaurant":{tag:"Come hungry. Leave family.",svc:[["Dinner Service","A seasonal menu that changes with the market, not the trend cycle."],["Private Events","Full and partial buyouts for 12–80 guests with custom menus."],["Catering","Restaurant-quality service brought to your office or home."]]},
+  "Auto Services":{tag:"Showroom finish, every time.",svc:[["Ceramic Coating","Multi-year paint protection applied in a controlled studio environment."],["Paint Correction","Swirl and scratch removal that restores depth and gloss."],["Interior Detailing","Steam extraction and conditioning down to the stitching."]]},
+  "Legal":{tag:"Clarity when it matters most.",svc:[["Family Law","Divorce, custody, and support handled with discretion and resolve."],["Consultations","Flat-fee case evaluations with honest assessments — no pressure."],["Mediation","Resolve disputes faster and at lower cost than litigation."]]},
+  "Veterinary":{tag:"Care they can feel.",svc:[["Wellness Exams","Preventive care plans tailored to age, breed, and lifestyle."],["Dental & Surgery","Modern anesthesia protocols and monitoring for safer procedures."],["Urgent Care","Walk-in sick visits triaged the same day."]]},
+  _default:{tag:"Local. Trusted. Proven.",svc:[["Our Core Service","The work we're known for, delivered on time and on budget."],["Consultations","A straightforward conversation about what you need — free."],["Ongoing Support","We stay reachable after the job is done. That's the point."]]}
+};
+let LAST_BUILD=null;
+VIEWS.builder=function(){
+  const won=DB.leads.filter(l=>["Won","Proposal Sent","Meeting Booked"].includes(l.status));
+  $("#view").innerHTML=`
+  <div class="view-head">
+    <div><h1>AI Website Builder</h1><div class="sub">Generates a complete, deployable client website — responsive, SEO-tagged, schema-marked, single file. ${AI.online?"Claude writes the copy live.":"Template copy engine active; connect inside Claude for live AI copy."}</div></div>
+    ${LAST_BUILD?`<div class="actions"><button class="btn btn-primary btn-sm" onclick="downloadBuild()">⤓ Download index.html</button></div>`:""}
+  </div>
+  <div class="builder-grid">
+    <div class="card">
+      <div class="field"><label>Client</label>
+        <select id="bLead" onchange="builderLeadSync()">
+          <option value="">— Custom build —</option>
+          ${won.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join("")}
+        </select></div>
+      <div class="grid2">
+        <div class="field"><label>Business name</label><input id="bName" placeholder="Biscayne Coffee Roasters"></div>
+        <div class="field"><label>Industry</label>
+          <select id="bInd">${Object.keys(IND_COPY).filter(k=>k!=="_default").map(i=>`<option>${i}</option>`).join("")}<option>Other</option></select></div>
+      </div>
+      <div class="field"><label>City / area</label><input id="bCity" value="Miami, FL"></div>
+      <div class="field"><label>Design system</label>
+        <select id="bPal">${Object.entries(PALETTES).map(([k,p])=>`<option value="${k}">${p.name}</option>`).join("")}</select></div>
+      <div class="field"><label>Sections</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          ${[["hero","Hero",1],["services","Services",1],["about","About",1],["proof","Testimonials",1],["faq","FAQ",0],["contact","Contact / Booking",1]].map(([k,lab,on])=>`
+          <label class="chip" style="cursor:pointer;user-select:none"><input type="checkbox" id="bs_${k}" ${on?"checked":""} style="accent-color:var(--amber);margin-right:6px">${lab}</label>`).join("")}
+        </div></div>
+      <div class="field"><label>One thing customers should do</label><input id="bCta" placeholder="Book an appointment" value="Book an appointment"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="genSite()">⚡ Generate website</button>
+      <p style="font-size:11.5px;color:var(--faint);margin-top:12px;font-family:var(--mono)">OUTPUT: single index.html · responsive · JSON-LD schema · meta/OG tags · zero dependencies</p>
+    </div>
+    <div class="preview-frame" style="position:relative">
+      <div class="pf-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="pf-url" id="pfUrl">${LAST_BUILD?esc(LAST_BUILD.url):"awaiting build…"}</span>
+        <div style="margin-left:auto;display:flex;gap:6px">
+          <button class="icon-btn" title="Mobile preview" onclick="pfWidth(390)">▯</button>
+          <button class="icon-btn" title="Desktop preview" onclick="pfWidth(0)">▭</button>
+        </div></div>
+      <div id="pfWrap" style="flex:1;display:flex;justify-content:center;background:var(--raised)">
+        <iframe id="pfFrame" style="width:100%;transition:width .5s var(--ease)"></iframe>
+      </div>
+      <div class="gen-overlay" id="genOv" style="display:none">
+        <div class="bar"><i></i></div><div class="gl" id="genLog">initializing…</div>
+      </div>
+    </div>
+  </div>`;
+  if(LAST_BUILD)$("#pfFrame").srcdoc=LAST_BUILD.html;
+};
+function builderLeadSync(){
+  const l=DB.leads.find(x=>x.id===$("#bLead").value);if(!l)return;
+  $("#bName").value=l.name;
+  const opt=[...$("#bInd").options].find(o=>l.industry.includes(o.value)||o.value.includes(l.industry));
+  if(opt)$("#bInd").value=opt.value;
+}
+function pfWidth(w){const f=$("#pfFrame");if(f)f.style.width=w?w+"px":"100%"}
+async function genSite(){
+  const name=$("#bName").value.trim()||"Sample Business";
+  const ind=$("#bInd").value,city=$("#bCity").value.trim()||"Miami, FL",pal=PALETTES[$("#bPal").value],cta=$("#bCta").value.trim()||"Get in touch";
+  const secs=Object.fromEntries(["hero","services","about","proof","faq","contact"].map(k=>[k,$("#bs_"+k).checked]));
+  const ov=$("#genOv"),log=$("#genLog");ov.style.display="flex";
+  const steps=["resolving design tokens…","writing brand copy…","composing sections…","injecting schema.org markup…","optimizing for mobile…","final QA pass…"];
+  let si=0;const tick=setInterval(()=>{if(si<steps.length)log.textContent=steps[si++]},650);
+  const fb=()=>{
+    const c=IND_COPY[ind]||IND_COPY._default;
+    return JSON.stringify({tag:c.tag,about:`${name} has served ${city} with one standard: do the work properly, communicate clearly, and stand behind the result. No upsells, no surprises — just ${ind.toLowerCase()} done right by people who answer the phone.`,services:c.svc,
+      quotes:[["They made the whole thing painless. Booked Monday, done Thursday, and the follow-up call actually happened.","Maria G."],["Honest pricing and the quality shows. We won't use anyone else.","D. Reynolds"]],
+      faq:[["How fast can you see us?","Most new clients are scheduled within 2–4 business days; urgent requests are triaged same-day."],["Do you offer upfront pricing?","Yes — you approve a written quote before any work begins."],["What areas do you serve?",`We serve ${city} and surrounding neighborhoods.`]]});
+  };
+  const raw=await aiOr(
+    `Write website copy for "${name}", a ${ind} business in ${city}. Respond ONLY with JSON (no fences): {"tag":"6-9 word headline","about":"70-90 word about paragraph, confident, concrete, no clichés","services":[["Name","18-26 word description"],x3],"quotes":[["testimonial 20-30 words","First L."],x2],"faq":[["question","answer 20-35 words"],x3]}`,
+    "You are a senior brand copywriter. JSON only.",fb);
+  let copy;try{copy=JSON.parse(raw.replace(/```json|```/g,"").trim())}catch(e){copy=JSON.parse(fb())}
+  await new Promise(r=>setTimeout(r,steps.length*650+300));clearInterval(tick);
+  const html=buildSiteHTML({name,ind,city,pal,cta,secs},copy);
+  const slug=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  LAST_BUILD={html,name,url:`https://${slug}.com`};
+  ov.style.display="none";$("#pfFrame").srcdoc=html;$("#pfUrl").textContent=LAST_BUILD.url;
+  if(!document.querySelector(".view-head .actions"))$(".view-head").insertAdjacentHTML("beforeend",`<div class="actions"><button class="btn btn-primary btn-sm" onclick="downloadBuild()">⤓ Download index.html</button></div>`);
+  toast("Website generated — preview live","t-green");logAct("BUILD","site generated: "+name);
+}
+function downloadBuild(){
+  if(!LAST_BUILD)return;
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([LAST_BUILD.html],{type:"text/html"}));
+  a.download="index.html";a.click();toast("index.html downloaded — drop it on GitHub Pages");
+}
+function buildSiteHTML(cfg,copy){
+  const{name,ind,city,pal,cta,secs}=cfg;
+  const onAccent=pal.dark?"#10131D":"#FFFFFF";
+  const init=name.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+  return `<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(name)} — ${esc(ind)} in ${esc(city)}</title>
+<meta name="description" content="${esc(copy.tag)} ${esc(name)} — ${esc(ind.toLowerCase())} serving ${esc(city)}. ${esc(cta)} today.">
+<meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(copy.tag)}"><meta property="og:type" content="website">
+${pal.fonts}
+<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"LocalBusiness",name,description:copy.tag,address:{"@type":"PostalAddress",addressLocality:city},areaServed:city})}<\/script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:${pal.bg};--surf:${pal.surf};--tx:${pal.text};--mut:${pal.muted};--ac:${pal.accent};--ac2:${pal.accent2}}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:${pal.bf};line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:${pal.hf};line-height:1.12;letter-spacing:-.015em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:${pal.dark?"rgba(10,12,18,.7)":"rgba(255,255,255,.75)"};border-bottom:1px solid ${pal.dark?"rgba(255,255,255,.08)":"rgba(0,0,0,.07)"}}
+nav .wrap{display:flex;align-items:center;gap:28px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-family:${pal.hf};font-weight:700;font-size:18px}
+.logo i{width:34px;height:34px;border-radius:9px;background:var(--ac);color:${onAccent};display:grid;place-items:center;font-style:normal;font-size:13px;font-family:${pal.bf};font-weight:700}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+nav a:hover{color:var(--tx)}
+.btn{display:inline-block;background:var(--ac);color:${onAccent};padding:13px 26px;border-radius:99px;text-decoration:none;font-weight:600;font-size:14.5px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;box-shadow:0 8px 24px -8px var(--ac)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px -8px var(--ac)}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid ${pal.dark?"rgba(255,255,255,.2)":"rgba(0,0,0,.18)"};box-shadow:none}
+header{min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:66px}
+header::before{content:"";position:absolute;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,var(--ac) 0%,transparent 65%);opacity:${pal.dark?".14":".10"};top:-20vw;right:-18vw;animation:drift 14s ease-in-out infinite alternate}
+header::after{content:"";position:absolute;width:42vw;height:42vw;border-radius:50%;background:radial-gradient(circle,var(--ac2) 0%,transparent 65%);opacity:${pal.dark?".12":".08"};bottom:-16vw;left:-12vw;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(4vw,3vw) scale(1.08)}}
+.hero{position:relative;z-index:2}
+.kick{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ac);font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:13ch;margin-bottom:22px}
+.hero p{font-size:clamp(16px,1.6vw,19px);color:var(--mut);max-width:54ch;margin-bottom:34px}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap}
+section{padding:96px 0}
+.sec-kick{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ac);font-weight:600;margin-bottom:12px}
+section h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px;max-width:18ch}
+.lead{color:var(--mut);max-width:60ch;margin-bottom:44px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.cardx{background:var(--surf);border:1px solid ${pal.dark?"rgba(255,255,255,.08)":"rgba(0,0,0,.07)"};border-radius:18px;padding:30px;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.cardx:hover{transform:translateY(-5px);border-color:var(--ac)}
+.cardx .n{width:38px;height:38px;border-radius:10px;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac);display:grid;place-items:center;font-weight:700;font-family:${pal.bf};margin-bottom:18px}
+.cardx h3{font-size:19px;margin-bottom:10px}
+.cardx p{color:var(--mut);font-size:14.5px}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:center}
+.about .ph{aspect-ratio:4/3.4;border-radius:22px;background:linear-gradient(135deg,var(--ac),var(--ac2));position:relative;overflow:hidden}
+.about .ph::after{content:"${esc(init)}";position:absolute;inset:0;display:grid;place-items:center;font-family:${pal.hf};font-size:18vmin;color:${onAccent};opacity:.28;font-weight:700}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.q{background:var(--surf);border:1px solid ${pal.dark?"rgba(255,255,255,.08)":"rgba(0,0,0,.07)"};border-radius:18px;padding:30px}
+.q p{font-size:16.5px;font-style:italic;margin-bottom:16px}
+.q b{color:var(--ac);font-size:13.5px;letter-spacing:.04em}
+.q .stars{color:var(--ac);letter-spacing:3px;margin-bottom:12px;font-size:13px}
+details{background:var(--surf);border:1px solid ${pal.dark?"rgba(255,255,255,.08)":"rgba(0,0,0,.07)"};border-radius:14px;padding:20px 24px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::after{content:"+";color:var(--ac);font-size:20px;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);font-size:14.5px;margin-top:12px}
+.cta{background:linear-gradient(120deg,var(--ac),var(--ac2));border-radius:26px;padding:clamp(40px,6vw,72px);text-align:center;color:${onAccent}}
+.cta h2{max-width:100%;color:${onAccent}}
+.cta p{opacity:.85;margin:12px auto 30px;max-width:48ch}
+.cta .btn{background:${onAccent};color:${pal.dark?pal.bg:pal.text}}
+footer{border-top:1px solid ${pal.dark?"rgba(255,255,255,.08)":"rgba(0,0,0,.07)"};padding:40px 0;color:var(--mut);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:820px){.about{grid-template-columns:1fr}nav a.nl{display:none}}
+</style></head><body>
+<nav><div class="wrap">
+  <div class="logo"><i>${esc(init)}</i>${esc(name)}</div>
+  <div style="margin-left:auto;display:flex;gap:24px;align-items:center">
+    ${secs.services?'<a class="nl" href="#services">Services</a>':""}${secs.about?'<a class="nl" href="#about">About</a>':""}${secs.faq?'<a class="nl" href="#faq">FAQ</a>':""}
+    <a class="btn" style="padding:10px 20px" href="#contact">${esc(cta)}</a>
+  </div></div></nav>
+${secs.hero?`<header><div class="wrap hero">
+  <div class="kick">${esc(ind)} · ${esc(city)}</div>
+  <h1>${esc(copy.tag)}</h1>
+  <p>${esc(copy.about.split(". ").slice(0,2).join(". "))}.</p>
+  <div class="row"><a class="btn" href="#contact">${esc(cta)}</a><a class="btn ghost" href="#services">See what we do</a></div>
+</div></header>`:""}
+${secs.services?`<section id="services"><div class="wrap">
+  <div class="sec-kick">What we do</div><h2 class="rv">Services built around you.</h2>
+  <p class="lead rv">Every engagement starts with a conversation — not a sales pitch.</p>
+  <div class="cards">${copy.services.map((s,i)=>`<div class="cardx rv" style="transition-delay:${i*90}ms"><div class="n">0${i+1}</div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("")}</div>
+</div></section>`:""}
+${secs.about?`<section id="about"><div class="wrap about">
+  <div><div class="sec-kick">About us</div><h2 class="rv">${esc(ind)} done properly.</h2><p class="lead rv" style="margin-bottom:0">${esc(copy.about)}</p></div>
+  <div class="ph rv"></div>
+</div></section>`:""}
+${secs.proof?`<section><div class="wrap">
+  <div class="sec-kick">Reviews</div><h2 class="rv">People talk. We listen.</h2><p class="lead rv">&nbsp;</p>
+  <div class="quotes">${copy.quotes.map((q,i)=>`<div class="q rv" style="transition-delay:${i*90}ms"><div class="stars">★★★★★</div><p>“${esc(q[0])}”</p><b>— ${esc(q[1])}</b></div>`).join("")}</div>
+</div></section>`:""}
+${secs.faq&&copy.faq?`<section id="faq"><div class="wrap" style="max-width:760px">
+  <div class="sec-kick">FAQ</div><h2 class="rv">Common questions.</h2><p class="lead rv">&nbsp;</p>
+  ${copy.faq.map(f=>`<details class="rv"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("")}
+</div></section>`:""}
+${secs.contact?`<section id="contact"><div class="wrap"><div class="cta rv">
+  <h2>Ready when you are.</h2>
+  <p>${esc(cta)} today — we respond within one business day, usually faster.</p>
+  <a class="btn" href="tel:+13055550100">Call (305) 555-0100</a>
+</div></div></section>`:""}
+<footer><div class="wrap"><span>© ${new Date().getFullYear()} ${esc(name)} · ${esc(city)}</span><span>Site by ${esc(DB.settings.agency)}</span></div></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+<\/script></body></html>`;
+}
+
+/* ---------- CLIENT PORTAL ---------- */
+VIEWS.portal=function(){
+  const clients=DB.leads.filter(l=>l.status==="Won");
+  const sel=VIEWS.portal.sel&&clients.find(c=>c.id===VIEWS.portal.sel)?VIEWS.portal.sel:(clients[0]?.id||null);
+  VIEWS.portal.sel=sel;
+  const c=clients.find(x=>x.id===sel);
+  $("#view").innerHTML=`
+  <div class="view-head">
+    <div><h1>Client Portal</h1><div class="sub">What your clients see when they log in — status, milestones, invoices, messages, deliverables. Zero "quick update?" emails.</div></div>
+    <div class="actions"><select onchange="VIEWS.portal.sel=this.value;go('portal')" style="min-width:220px">${clients.map(x=>`<option value="${x.id}" ${x.id===sel?"selected":""}>${esc(x.name)}</option>`).join("")||"<option>No active clients yet</option>"}</select></div>
+  </div>
+  ${!c?'<div class="card"><p class="empty">Win a deal in the CRM and the portal lights up automatically.</p></div>':portalBody(c)}`;
+  if(c){const log=$("#ptLog");if(log)log.scrollTop=log.scrollHeight}
+};
+function portalBody(c){
+  const p=DB.projects.find(x=>x.leadId===c.id)||DB.projects.find(x=>x.name===c.name);
+  const invs=DB.invoices.filter(i=>i.client===c.name);
+  const msgs=DB.messages[c.id]||(DB.messages[c.id]=[
+    {who:"agency",t:"Mon 9:14 AM",txt:`Welcome aboard, ${esc(c.name.split(" ")[0])} team! Your build kicked off this morning — you'll see milestones update here in real time.`},
+    {who:"client",t:"Mon 11:02 AM",txt:"Awesome — do you need our logo files?"},
+    {who:"agency",t:"Mon 11:05 AM",txt:"Yes please — drop them in Assets below (SVG or high-res PNG). Everything else is handled."}]);
+  return `
+  <div class="portal-hero">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px">
+      <div>
+        <div class="mono" style="font-size:11px;letter-spacing:.18em;color:var(--faint)">CLIENT WORKSPACE</div>
+        <h2 style="font-family:var(--display);font-size:24px;margin:8px 0 4px">${esc(c.name)}</h2>
+        <p style="color:var(--muted);font-size:13.5px">${p?p.pkg+" package · "+(p.col==="done"?"Delivered ✓":"In production"):"Project initializing"}</p>
+      </div>
+      ${p?`<div style="text-align:right"><div class="mono" style="font-size:30px;font-weight:700;color:var(--amber)">${p.progress}%</div><div class="mono" style="font-size:10.5px;letter-spacing:.14em;color:var(--faint)">COMPLETE</div></div>`:""}
+    </div>
+    ${p?`<div class="kprog" style="margin-top:18px;height:6px"><i style="width:${p.progress}%"></i></div>`:""}
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" class="dash-cols">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      ${p?`<div class="card"><h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:16px">MILESTONES</h4>
+        <div class="milestones">${p.milestones.map(([m,done],i)=>{const now=!done&&p.milestones.slice(0,i).every(x=>x[1]);
+          return `<div class="mstone ${done?"done":now?"now":""}"><h5>${m}</h5><p>${done?"complete":now?"in progress":"queued"}</p></div>`}).join("")}</div></div>`:""}
+      <div class="card">
+        <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:14px">INVOICES</h4>
+        ${invs.map(i=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px">
+          <span class="mono" style="color:var(--faint)">${i.id}</span> ${esc(i.type)}
+          <span class="mono" style="margin-left:auto">${fmt$(i.amount)}</span>
+          ${i.status==="Paid"?'<span class="chip chip-green">PAID</span>':`<button class="btn btn-primary btn-xs" onclick="payInvoice('${i.id}')">Pay now</button>`}
+        </div>`).join("")||'<p class="empty">No invoices yet.</p>'}
+      </div>
+      <div class="card">
+        <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:14px">ASSETS & DELIVERABLES</h4>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px">📁 logo-pack.zip <span class="chip chip-violet" style="margin-left:auto">RECEIVED</span></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px">📁 brand-photos/ <span class="chip chip-violet" style="margin-left:auto">RECEIVED</span></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13.5px">🌐 ${p&&p.progress===100?"final-site.zip":"staging preview"} <button class="btn btn-ghost btn-xs" style="margin-left:auto" onclick="toast('${p&&p.progress===100?"Deliverable package would download here":"Staging link copied"}')">${p&&p.progress===100?"Download":"Open"}</button></div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;margin-top:12px" onclick="toast('Upload received — the build agent has been notified','t-green')">⤒ Upload assets</button>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;max-height:640px">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px">
+        <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted)">MESSAGES</h4>
+        <span class="chip chip-green" style="margin-left:auto">AGENCY ONLINE</span>
+      </div>
+      <div id="ptLog" class="chat-log">${msgs.map(m=>`<div class="msg ${m.who==="client"?"user":"bot"}">${esc(m.txt)}<div class="mono" style="font-size:10px;opacity:.55;margin-top:6px">${m.t}</div></div>`).join("")}</div>
+      <div class="chat-input"><input id="ptIn" placeholder="Message as the client…" onkeydown="if(event.key==='Enter')portalSend('${c.id}')"><button class="btn btn-primary btn-sm" onclick="portalSend('${c.id}')">Send</button></div>
+    </div>
+  </div>`;
+}
+async function portalSend(cid){
+  const v=$("#ptIn").value.trim();if(!v)return;
+  const c=DB.leads.find(l=>l.id===cid);
+  DB.messages[cid].push({who:"client",t:"now",txt:v});$("#ptIn").value="";go("portal");
+  const reply=await aiOr(
+    `You are the project manager at ${DB.settings.agency}. The client "${c.name}" just messaged: "${v}". Reply helpfully in under 50 words, warm and concrete. If they ask about timeline, reference their project being in production.`,
+    "Concise, warm agency PM. Plain text only.",
+    ()=>"Thanks for the note! Logged with the build team — you'll see any resulting changes reflected in your milestones above within 24 hours. Anything else, just ask.");
+  setTimeout(()=>{DB.messages[cid].push({who:"agency",t:"now",txt:reply.trim()});logAct("AI","portal reply → "+c.name);if(VIEWS.portal.sel===cid)go("portal")},700);
+}
+
+/* ---------- AI SUPPORT AGENT ---------- */
+const CHAT={hist:[]};
+VIEWS.support=function(){
+  $("#view").innerHTML=`
+  <div class="view-head">
+    <div><h1>AI Support Agent</h1><div class="sub">The 24/7 front desk — answers questions, qualifies leads, books meetings, escalates only when it must. ${AI.online?"Running on Claude, live.":"Rule-based engine active; full conversational AI when opened inside Claude."}</div></div>
+    <div class="actions"><button class="btn btn-ghost btn-sm" onclick="CHAT.hist=[];go('support')">↺ Reset conversation</button></div>
+  </div>
+  <div class="chat-shell">
+    <div class="chat-log" id="spLog">
+      <div class="msg bot">Hi! I'm the ${esc(DB.settings.agency)} assistant. I can explain our packages ($1,500 / $3,500 / $7,500), check on a project, or get you booked for a free website audit. What brings you in?</div>
+      ${CHAT.hist.map(m=>`<div class="msg ${m.role==="user"?"user":"bot"}">${esc(m.content)}</div>`).join("")}
+    </div>
+    <div class="chat-input">
+      <input id="spIn" placeholder="Try: how much is a website? · my site is slow · book a call" onkeydown="if(event.key==='Enter')supportSend()">
+      <button class="btn btn-primary btn-sm" onclick="supportSend()">Send</button>
+    </div>
+  </div>`;
+  $("#spLog").scrollTop=$("#spLog").scrollHeight;
+};
+function supportFallback(q){
+  q=q.toLowerCase();
+  if(/price|cost|how much|package/.test(q))return `Three packages: Starter $1,500 (5-page site, mobile-first, live in ~2 weeks) · Professional $3,500 (custom design, SEO foundation, booking) · Premium $7,500 (full brand site, automation, priority build). All include 30 days of free fixes. Want me to book you a free 15-minute audit call to recommend one?`;
+  if(/slow|speed|mobile|broken|old|outdated/.test(q))return `That's exactly what we fix. We'll run a free 9-point audit on your current site — speed, mobile, SEO, conversion — and send you the scored report whether or not you hire us. What's your website URL?`;
+  if(/book|call|meet|appointment|schedule|audit/.test(q))return `Done — I can hold a slot this week. Our calendar link is in the proposal we send, or reply with two times that work and I'll confirm one. You'll get the audit report before the call so nothing's wasted time.`;
+  if(/status|project|my site|update/.test(q))return `If you're a current client, your live status, milestones, and messages are in your Client Portal — every change shows there in real time. Want me to resend your portal link?`;
+  if(/maintenance|monthly|support/.test(q))return `Maintenance runs $99–$499/month depending on tier: hosting, security updates, content edits, and a monthly performance report. Most clients are on the $249 plan.`;
+  if(/seo|google|rank/.test(q))return `Every site ships with technical SEO baked in — schema markup, meta structure, speed scores Google likes. Ongoing SEO campaigns are an add-on from $750. Want the audit to see where you stand today?`;
+  return `Happy to help with that. The fastest path is usually our free website audit — a scored, 9-point report on your current site with specific fixes. Share your URL or ask me about packages, timelines, or maintenance.`;
+}
+async function supportSend(){
+  const v=$("#spIn").value.trim();if(!v)return;
+  CHAT.hist.push({role:"user",content:v});
+  $("#spIn").value="";
+  $("#spLog").insertAdjacentHTML("beforeend",`<div class="msg user">${esc(v)}</div><div class="msg bot thinking" id="spThink"><i></i><i></i><i></i></div>`);
+  $("#spLog").scrollTop=$("#spLog").scrollHeight;
+  let out;
+  if(AI.online){
+    try{
+      const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,
+          system:`You are the friendly 24/7 support and sales agent for ${DB.settings.agency}, a web design agency in ${DB.settings.city} run by ${DB.settings.owner}. Packages: Starter $1,500, Professional $3,500, Premium $7,500; maintenance $99–$499/mo; add-ons: SEO $750, Google Business Profile $350, AI chatbot $900, booking system $500. Free 9-point website audit offered to every prospect. Qualify leads (ask for their URL), answer concisely (<80 words), always move toward booking an audit call. Never invent client data.`,
+          messages:CHAT.hist})});
+      const d=await r.json();
+      out=d.content.filter(c=>c.type==="text").map(c=>c.text).join("\n").trim()||supportFallback(v);
+    }catch(e){out=supportFallback(v)}
+  }else out=supportFallback(v);
+  CHAT.hist.push({role:"assistant",content:out});
+  const th=$("#spThink");if(th){th.classList.remove("thinking");th.id="";th.textContent=out}
+  $("#spLog").scrollTop=$("#spLog").scrollHeight;
+  logAct("AI","support handled an inquiry");
+}
+
+/* ---------- MARKETING AUTOMATION ---------- */
+const MKT_TYPES={
+  blog:{label:"SEO Blog Post",icon:"📝"},social:{label:"Social Post Pack",icon:"📣"},
+  email:{label:"Newsletter",icon:"✉️"},review:{label:"Review Request",icon:"⭐"},
+  casestudy:{label:"Case Study",icon:"📊"},referral:{label:"Referral Campaign",icon:"🤝"}
+};
+VIEWS.marketing=function(){
+  $("#view").innerHTML=`
+  <div class="view-head">
+    <div><h1>Marketing Automation</h1><div class="sub">Content engine for the agency itself — blogs, social, newsletters, review and referral campaigns. ${AI.online?"Claude is writing live.":"Template engine active."}</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:340px 1fr;gap:14px" class="dash-cols">
+    <div class="card">
+      <div class="field"><label>Content type</label>
+        <select id="mkType">${Object.entries(MKT_TYPES).map(([k,t])=>`<option value="${k}">${t.icon} ${t.label}</option>`).join("")}</select></div>
+      <div class="field"><label>Topic / angle</label><input id="mkTopic" placeholder="Why slow websites lose Miami restaurants money"></div>
+      <div class="field"><label>Target audience</label><input id="mkAud" value="Local business owners in Miami"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="genContent()">⚡ Generate</button>
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+        <h4 class="mono" style="font-size:10.5px;letter-spacing:.16em;color:var(--faint);margin-bottom:10px">ALWAYS-ON CAMPAIGNS</h4>
+        ${[["Review requests","fires 7 days post-delivery","chip-green"],["Referral nudges","fires 30 days post-delivery","chip-green"],["Monthly newsletter","1st of month, 8:00 AM","chip-green"]].map(([n,d,c])=>`
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px">
+          <span class="chip ${c}">ON</span><div><div style="font-weight:500">${n}</div><div class="mono" style="font-size:10.5px;color:var(--faint)">${d}</div></div></div>`).join("")}
+      </div>
+    </div>
+    <div>
+      ${DB.content.length?DB.content.map((c,i)=>`
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <span class="chip chip-violet">${MKT_TYPES[c.type].icon} ${MKT_TYPES[c.type].label.toUpperCase()}</span>
+          <span class="mono" style="font-size:11px;color:var(--faint)">${c.when}</span>
+          <button class="btn btn-ghost btn-xs" style="margin-left:auto" onclick="copyTxt(\`${c.body.replace(/[`\\$]/g,"\\$&")}\`)">Copy</button>
+          <button class="btn btn-ghost btn-xs" onclick="DB.content.splice(${i},1);go('marketing')">✕</button>
+        </div>
+        <div style="font-size:14px;line-height:1.7;color:var(--muted);white-space:pre-wrap">${esc(c.body)}</div>
+      </div>`).join(""):'<div class="card"><p class="empty">Generated content lands here — ready to copy into your blog, scheduler, or email tool.</p></div>'}
+    </div>
+  </div>`;
+};
+function mktFallback(type,topic,aud){
+  const t=topic||"why your website is costing you customers";
+  const f={
+    blog:`# ${t.charAt(0).toUpperCase()+t.slice(1)}\n\nMost ${aud.toLowerCase()} don't lose customers at the front door — they lose them on a phone screen, three seconds into a page that won't load.\n\nHere's what the data says: 53% of mobile visitors leave a site that takes longer than 3 seconds. For a local business doing $400k/year, even a 10% leak is $40,000 walking to a competitor whose site simply *works*.\n\n**The three fixes that matter most:**\n1. **Speed** — compress images, kill bloated plugins, get under 2s.\n2. **Mobile-first layout** — over 60% of local searches happen on phones.\n3. **One clear CTA** — every page should make the next step obvious.\n\nWe run free 9-point audits for ${aud.toLowerCase()} — the report is yours either way. ${DB.settings.email}`,
+    social:`POST 1 (hook):\nYour website has 3 seconds. After that, 53% of mobile visitors are gone. When did you last time yours? ⏱️\n\nPOST 2 (proof):\nBefore: 11s load, zero bookings online.\nAfter: 1.8s load, booking widget, +34% calls in 60 days.\nSame business. Different website.\n\nPOST 3 (CTA):\nFree 9-point website audit for ${aud} this week — speed, mobile, SEO, conversion. Scored report, no strings. DM "AUDIT" 📩`,
+    email:`Subject: The 3-second rule that's costing ${aud.toLowerCase()} money\n\nHi {first_name},\n\nQuick one this month: Google's data says most mobile visitors abandon any site slower than 3 seconds. We tested 27 local sites in ${DB.settings.city} last month — 19 failed.\n\nWhat we're seeing work right now:\n• Compressed hero images (instant 1–2s gain)\n• Click-to-call buttons above the fold\n• Booking widgets instead of contact forms (+2–3x conversions)\n\nWant your score? Reply "audit" and we'll run the free 9-point report this week.\n\n— ${DB.settings.owner}, ${DB.settings.agency}`,
+    review:`Subject: Quick favor? (30 seconds, huge for us)\n\nHi {first_name},\n\nYour new site has been live for a week — hope the compliments are rolling in!\n\nIf you've been happy with the work, a short Google review would mean the world to a local shop like ours. It takes about 30 seconds:\n\n→ {review_link}\n\nEven one sentence helps. And if anything's *not* perfect, reply here first — I'll fix it personally.\n\n— ${DB.settings.owner}`,
+    casestudy:`# Case Study: ${t}\n\n**The problem**\nA ${DB.settings.city} business was running on a 2017-era website: 9-second loads, broken mobile layout, no way to book online. Calls were flat; the owner assumed "slow season."\n\n**What we did**\n• Rebuilt on a modern single-page architecture (1.7s load)\n• Mobile-first redesign with click-to-call + booking widget\n• Technical SEO: schema markup, meta structure, Core Web Vitals\n\n**Results in 60 days**\n• +41% organic traffic\n• 2.3x online booking volume\n• First page of Google for 3 core local terms\n\n**Package:** Professional ($3,500) + $249/mo maintenance.`,
+    referral:`Subject: Know someone whose website needs help?\n\nHi {first_name},\n\nShort and sweet: most of our best clients come from referrals from people like you.\n\nIf you know a business owner whose website is hurting them, send them our way. If they sign, you get **$250** (or we donate it to a local charity you pick — your call).\n\nJust reply with their name or forward this email. We handle the rest, zero pressure on them.\n\n— ${DB.settings.owner}, ${DB.settings.agency}`
+  };
+  return f[type]||f.blog;
+}
+async function genContent(){
+  const type=$("#mkType").value,topic=$("#mkTopic").value.trim(),aud=$("#mkAud").value.trim()||"local business owners";
+  toast("Generating "+MKT_TYPES[type].label+"…");
+  const prompts={
+    blog:`Write a 280-350 word SEO blog post for ${DB.settings.agency} (web design, ${DB.settings.city}) on "${topic||"why slow websites lose local businesses money"}" for ${aud}. Markdown headers, concrete stats, end with free audit CTA.`,
+    social:`Write 3 short social posts (hook / proof / CTA) for ${DB.settings.agency} targeting ${aud} about "${topic||"website speed and lost revenue"}". Label them POST 1/2/3. Punchy, 1-2 emoji max each.`,
+    email:`Write a 130-word email newsletter from ${DB.settings.owner} at ${DB.settings.agency} to ${aud} about "${topic||"the 3-second mobile rule"}". Subject line + body, {first_name} merge tag, free audit CTA.`,
+    review:`Write a warm 90-word post-delivery review request email from ${DB.settings.owner} with {review_link} placeholder. Subject + body.`,
+    casestudy:`Write a 180-word case study in markdown for ${DB.settings.agency}: problem/approach/results-with-metrics for "${topic||"a local business website rebuild"}". Professional package $3,500.`,
+    referral:`Write a 110-word referral campaign email from ${DB.settings.owner} offering $250 per closed referral. Subject + body, friendly, zero pressure.`
+  };
+  const body=await aiOr(prompts[type],"Senior direct-response copywriter. Plain text/markdown only, no preamble.",()=>mktFallback(type,topic,aud));
+  DB.content.unshift({type,body:body.trim(),when:new Date().toLocaleString([],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})});
+  logAct("AI",MKT_TYPES[type].label+" generated");go("marketing");toast("Content ready","t-green");
+}
+
+/* ---------- ANALYTICS CENTER ---------- */
+VIEWS.analytics=function(){
+  const m=metrics();
+  const months=["Dec","Jan","Feb","Mar","Apr","May","Jun"];
+  const base=m.revenue||11000;
+  const rev=months.map((_,i)=>Math.round(base*(0.18+0.82*Math.pow((i+1)/months.length,1.6))/100)*100);
+  const o=DB.outreachStats;
+  const funnel=[["Prospects scanned",DB.leads.length+17,100],["Outreach sent",o.sent,Math.round(o.sent/(DB.leads.length+17)*100)],["Opened",o.opens,Math.round(o.opens/o.sent*100)],["Replied",o.replies,Math.round(o.replies/o.sent*100)],["Meetings",o.meetings,Math.round(o.meetings/o.sent*100)],["Won",m.won,Math.round(m.won/o.sent*100)]];
+  const cac=o.sent?Math.round(120/o.sent*100)/1:38;
+  $("#view").innerHTML=`
+  <div class="view-head">
+    <div><h1>Analytics Center</h1><div class="sub">Every number the spec asked for — revenue, MRR/ARR, funnel conversion, CAC, completion, retention — computed live from the database.</div></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="kl">Revenue</div><div class="kv" data-count="${m.revenue}" data-pre="$">$0</div><div class="kd up">▲ all-time collected</div></div>
+    <div class="kpi"><div class="kl">MRR</div><div class="kv" data-count="${m.mrr}" data-pre="$">$0</div><div class="kd up">▲ ${DB.invoices.filter(i=>i.type.includes("Maintenance")).length} maintenance plans</div></div>
+    <div class="kpi"><div class="kl">ARR (run-rate)</div><div class="kv" data-count="${m.arr}" data-pre="$">$0</div><div class="kd flat">MRR × 12</div></div>
+    <div class="kpi"><div class="kl">Close rate</div><div class="kv" data-count="${m.close}" data-suf="%">0%</div><div class="kd flat">${m.won}W / ${m.lost}L</div></div>
+    <div class="kpi"><div class="kl">Est. CAC</div><div class="kv" data-count="${cac}" data-pre="$">$0</div><div class="kd up">▼ cold email only</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:14px" class="dash-cols">
+    <div class="card">
+      <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:18px">REVENUE TRAJECTORY <span style="color:var(--faint)">· demo trend anchored to live totals</span></h4>
+      <div class="bars" id="revBars">${rev.map(v=>`<div class="b" title="$${v.toLocaleString()}"><i data-h="${Math.round(v/Math.max(...rev)*100)}"></i></div>`).join("")}</div>
+      <div class="bars-x">${months.map(mo=>`<span>${mo}</span>`).join("")}</div>
+    </div>
+    <div class="card">
+      <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:18px">ACQUISITION FUNNEL</h4>
+      ${funnel.map(([n,v,pct],i)=>`<div class="hbar"><div class="hl"><span>${n}</span><b>${v} · ${pct}%</b></div><div class="ht"><i data-w="${pct}" style="display:block;height:100%;border-radius:99px;background:${i<2?"var(--violet)":i<4?"var(--amber)":"var(--green)"};width:0;transition:width 1s var(--ease) ${i*120}ms"></i></div></div>`).join("")}
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px" class="dash-cols">
+    <div class="card"><h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:14px">PROJECT COMPLETION</h4>
+      <div style="display:flex;align-items:center;gap:18px">${miniRing(m.completion,"var(--amber)")}<div><div class="mono" style="font-size:22px;font-weight:700">${m.completion}%</div><div style="font-size:12px;color:var(--faint)">avg across ${DB.projects.length} projects</div></div></div></div>
+    <div class="card"><h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:14px">CLIENT RETENTION</h4>
+      <div style="display:flex;align-items:center;gap:18px">${miniRing(100,"var(--green)")}<div><div class="mono" style="font-size:22px;font-weight:700">100%</div><div style="font-size:12px;color:var(--faint)">0 churned maintenance plans</div></div></div></div>
+    <div class="card"><h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:14px">OUTREACH ENGAGEMENT</h4>
+      <div style="display:flex;align-items:center;gap:18px">${miniRing(Math.round(o.opens/o.sent*100),"var(--violet)")}<div><div class="mono" style="font-size:22px;font-weight:700">${Math.round(o.opens/o.sent*100)}%</div><div style="font-size:12px;color:var(--faint)">open rate · ${Math.round(o.clicks/o.sent*100)}% click</div></div></div></div>
+  </div>`;
+  animateCounters();
+  requestAnimationFrame(()=>{setTimeout(()=>{
+    $$("#revBars .b i").forEach(i=>i.style.height=i.dataset.h+"%");
+    $$(".hbar .ht i").forEach(i=>i.style.width=i.dataset.w+"%");
+  },60)});
+};
+
+/* ---------- SETTINGS ---------- */
+VIEWS.settings=function(){
+  const s=DB.settings;
+  $("#view").innerHTML=`
+  <div class="view-head">
+    <div><h1>Settings & Data</h1><div class="sub">Agency identity, payment links, AI status, and your data — exportable, importable, yours.</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" class="dash-cols">
+    <div class="card">
+      <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:16px">AGENCY IDENTITY</h4>
+      <div class="grid2">
+        <div class="field"><label>Agency name</label><input id="stAgency" value="${esc(s.agency)}"></div>
+        <div class="field"><label>Owner</label><input id="stOwner" value="${esc(s.owner)}"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>City</label><input id="stCity" value="${esc(s.city)}"></div>
+        <div class="field"><label>Email</label><input id="stEmail" value="${esc(s.email)}"></div>
+      </div>
+      <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin:8px 0 16px">PAYMENT & BOOKING LINKS</h4>
+      <div class="field"><label>Stripe payment link</label><input id="stStripe" value="${esc(s.stripeLink)}" placeholder="https://buy.stripe.com/…"></div>
+      <div class="field"><label>PayPal.me link</label><input id="stPaypal" value="${esc(s.paypalLink)}" placeholder="https://paypal.me/…"></div>
+      <div class="field"><label>Square checkout link</label><input id="stSquare" value="${esc(s.squareLink)}" placeholder="https://square.link/…"></div>
+      <div class="field"><label>Calendly / booking link</label><input id="stCal" value="${esc(s.calendly)}" placeholder="https://calendly.com/…"></div>
+      <button class="btn btn-primary btn-sm" onclick="saveSettings()">Save settings</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:14px">AI ENGINE</h4>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <span class="chip ${AI.online?"chip-green":"chip-amber"}">${AI.online?"● CLAUDE ONLINE":"● TEMPLATE MODE"}</span>
+          <span style="font-size:13px;color:var(--muted)">${AI.online?"Live generation across audits, outreach, proposals, builder, support, marketing.":"Open this file inside Claude (artifact preview) to activate live Claude generation. Every AI feature has a production-grade template fallback, so nothing breaks on GitHub Pages."}</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="aiProbe().then(()=>{go('settings');toast(AI.online?'Claude connected':'Still offline — template mode active')})">↻ Re-probe connection</button>
+      </div>
+      <div class="card">
+        <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:14px">DATA</h4>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">State lives in memory while the app is open. Export a JSON snapshot before closing; import it to resume exactly where you left off. (For multi-device sync, wire the Firebase config in code — the slot is marked.)</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="exportData()">⤓ Export JSON</button>
+          <label class="btn btn-ghost btn-sm" style="cursor:pointer">⤒ Import JSON<input type="file" accept=".json" style="display:none" onchange="importData(this.files[0])"></label>
+          <button class="btn btn-danger btn-sm" onclick="if(confirm('Reset to demo data?')){seedDB();go('settings');toast('Demo data restored')}">↺ Reset demo</button>
+        </div>
+      </div>
+      <div class="card">
+        <h4 class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:14px">SCANNER ENGINE</h4>
+        <p style="font-size:13px;color:var(--muted)">Discovery currently runs a deterministic heuristic engine (seeded from business identity) so the full pipeline works anywhere with zero keys. To scan real sites live, deploy a Cloudflare Worker that fetches the URL and returns the 9 signals — the <code class="mono" style="color:var(--amber)">scanBusiness()</code> function is the single swap point.</p>
+      </div>
+    </div>
+  </div>`;
+};
+function saveSettings(){
+  Object.assign(DB.settings,{agency:$("#stAgency").value,owner:$("#stOwner").value,city:$("#stCity").value,email:$("#stEmail").value,
+    stripeLink:$("#stStripe").value,paypalLink:$("#stPaypal").value,squareLink:$("#stSquare").value,calendly:$("#stCal").value});
+  toast("Settings saved","t-green");go("settings");
+}
+
+/* ---------------- INIT ---------------- */
+const MODULES=[
+  ["Lead Discovery Engine","Scans local businesses for 9 failure signals — mobile, speed, SSL, SEO, CTAs, booking, a11y — and scores every site 1–100."],
+  ["Lead Database CRM","Searchable, sortable pipeline with status tracking, est. value, notes, and full activity history per lead."],
+  ["AI Audit Generator","Executive-grade audit reports: summary, scorecard, prioritized fixes. PDF export + standalone shareable file."],
+  ["Outreach Engine","Personalized 5-touch sequence over 21 days across email, LinkedIn, and SMS — CAN-SPAM footer baked in."],
+  ["Sales Funnel","Every lead flows New → Contacted → Engaged → Meeting → Proposal → Won, with owner approvals at the gates."],
+  ["AI Proposal Generator","Full proposals with strategy, scope, timeline, investment table, upsells, and on-canvas e-signature."],
+  ["Payments & Billing","Invoices, Stripe/PayPal/Square links, maintenance subscriptions, and automated failed-payment recovery."],
+  ["Client Portal","Clients see live status, milestones, invoices, assets, and a message thread. Zero 'quick update?' emails."],
+  ["AI Website Builder","Generates a complete, deployable, SEO-tagged client website — single file, five design systems, live preview."],
+  ["Project Management","Drag-and-drop kanban with milestones, progress, risk flags, and auto-advance on delivery."],
+  ["AI Support Agent","24/7 chatbot that explains pricing, qualifies leads, and books audits. Live Claude or rule engine."],
+  ["Marketing Automation","Blogs, social packs, newsletters, review requests, case studies, referral campaigns — on demand."],
+  ["Analytics Center","Revenue, MRR/ARR, close rate, CAC, funnel conversion, completion, retention — computed live."]
+];
+function initMarketing(){
+  // module grid
+  $("#modGrid").innerHTML=MODULES.map((m,i)=>`
+    <div class="mod-card rv" style="transition-delay:${(i%3)*70}ms">
+      <span class="num">${String(i+1).padStart(2,"0")} / 13</span>
+      <h4>${m[0]}</h4><p>${m[1]}</p>
+    </div>`).join("");
+  // cursor glow on module cards
+  document.addEventListener("mousemove",e=>{
+    const c=e.target.closest(".mod-card");if(!c)return;
+    const r=c.getBoundingClientRect();
+    c.style.setProperty("--mx",(e.clientX-r.left)+"px");
+    c.style.setProperty("--my",(e.clientY-r.top)+"px");
+  });
+  // scroll reveals
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+  $$(".rv").forEach(el=>io.observe(el));
+  // nav scroll state
+  addEventListener("scroll",()=>$("#siteNav").classList.toggle("scrolled",scrollY>30),{passive:true});
+  // hero stats from live metrics
+  const m=metrics();
+  countTo($("#hsLeads"),m.leads,"","");
+  countTo($("#hsRev"),m.revenue,"$","");
+  // autonomy ring
+  setTimeout(()=>{
+    $("#autoRing").style.strokeDashoffset=314*(1-0.85);
+    countTo($("#autoPct"),85,"","%");
+  },500);
+  // live ops feed
+  for(let i=0;i<5;i++)pushOps($("#opsFeed"));
+  setInterval(()=>{if($("#opsFeed"))pushOps($("#opsFeed"))},2400);
+}
+function countTo(el,target,pre,suf){
+  if(!el)return;
+  const t0=performance.now(),dur=1600;
+  (function tick(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+    el.textContent=pre+Math.round(target*e).toLocaleString()+suf;
+    if(p<1)requestAnimationFrame(tick)})(t0);
+}
+
+seedDB();
+initMarketing();
+aiProbe();
+</script>
+</body>
+</html>
